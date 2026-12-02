@@ -1,0 +1,22 @@
+{
+  "minHours": 2,
+  "discounts": [
+    { "fromDays": 4, "percent": 10 },
+    { "fromDays": 10, "percent": 20 },
+    { "fromDays": 26, "percent": 30 }
+  ],
+  "earlyBooking": { "daysBefore": 14, "percent": 15 },
+  "extras": [
+    { "id": "delivery-city", "name": "Подача по Івано-Франківську", "price": 0, "unit": "once" },
+    { "id": "delivery-bukovel", "name": "Подача в Буковель / Яремче", "price": 1200, "unit": "once" },
+    { "id": "child-seat", "name": "Дитяче крісло", "price": 150, "unit": "day", "maxDays": 5 },
+    { "id": "gps", "name": "GPS-навігатор", "price": 100, "unit": "day" },
+    { "id": "extra-driver", "name": "Додатковий водій", "price": 300, "unit": "once" },
+    { "id": "chauffeur", "name": "Авто з водієм", "price": 1500, "unit": "day" },
+    { "id": "full-protection", "name": "Повне страхування (застава менша на 70%)", "price": 350, "unit": "day", "depositPercent": 30 }
+  ],
+  "promos": [
+    { "code": "FIRST10", "percent": 10, "label": "−10% на першу оренду" },
+    { "code": "BUKOVEL15", "percent": 15, "minDays": 7, "validUntil": "2027-03-31", "label": "−15% на оренду від 7 діб для поїздки в Карпати" }
+  ]
+}
