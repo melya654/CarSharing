@@ -1,17 +1,23 @@
 import { useSearchParams } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import useTitle from '../utils/useTitle';
-import { CARS_URL, CARS_FALLBACK } from '../api';
-import ContactForm from '../components/ContactForm';
+import { CARS_URL, CARS_FALLBACK, PRICING_URL, PRICING_FALLBACK, DEMO } from '../api';
+import BookingForm from '../components/BookingForm';
+import { Loader, ErrorMessage } from '../components/Loader';
 
 export default function Contacts() {
-  useTitle('Бронювання та контакти', 'Онлайн-бронювання авто AUTOM та контакти офісу в Івано-Франківську.');
+  useTitle('Бронювання та контакти', 'Онлайн-бронювання авто AUTOM з розрахунком вартості, контакти офісу в Івано-Франківську.');
   const [params] = useSearchParams();
-  const { data } = useFetch(CARS_URL, CARS_FALLBACK);
+  const cars = useFetch(CARS_URL, CARS_FALLBACK);
+  const pricing = useFetch(PRICING_URL, PRICING_FALLBACK);
+  const ready = cars.data && pricing.data;
 
   return (
     <section className="section">
       <h1 className="page-title">Бронювання та контакти</h1>
+      {DEMO && (
+        <p className="notice" role="note">Демо-режим: сайт працює без сервера, ціну порахуємо, але заявку не буде збережено.</p>
+      )}
       <div className="contacts-wrap">
         <div className="contact-info">
           <h2>Офіс AUTOM</h2>
@@ -26,8 +32,12 @@ export default function Contacts() {
             src="https://www.openstreetmap.org/export/embed.html?bbox=24.70%2C48.91%2C24.73%2C48.93&amp;layer=mapnik"
             width="400" height="220" loading="lazy" />
         </div>
-        {/* key: форма перемонтовується, коли підвантажився список авто */}
-        <ContactForm key={data ? 'ready' : 'loading'} cars={data || []} defaultCarId={params.get('car')} />
+        <div>
+          {(cars.loading || pricing.loading) && <Loader />}
+          {cars.error && <ErrorMessage text={cars.error} onRetry={cars.reload} />}
+          {pricing.error && <ErrorMessage text={pricing.error} onRetry={pricing.reload} />}
+          {ready && <BookingForm cars={cars.data} pricing={pricing.data} defaultCarId={params.get('car')} />}
+        </div>
       </div>
     </section>
   );

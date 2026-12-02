@@ -131,3 +131,40 @@ main { min-height: 100vh; }
   .hide-tablet { display: none; }
   .main-nav { gap: 1rem; }
 }
+
+/* ===== Бронювання: калькулятор, опції, промокод ===== */
+.field input[type="datetime-local"], .promo-row input {
+  width: 100%; padding: .7rem .8rem; font: inherit; color: var(--text-color); background-color: var(--card-bg);
+  border: 1px solid var(--border-color); border-radius: var(--radius); color-scheme: light dark; }
+.field-row { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.promo-row { display: flex; gap: .5rem; }
+.promo-row input { flex: 1; text-transform: uppercase; }
+.promo-ok { color: #16a34a; font-weight: 600; margin: 0; }
+[data-theme="dark"] .promo-ok { color: #4ade80; }
+#promo-msg { margin: 0; min-height: 1.2rem; }
+.extras-grid { display: grid; gap: .5rem; grid-template-columns: 1fr; }
+.extra-option { display: grid; grid-template-columns: auto 1fr; gap: 0 .6rem; align-items: center; padding: .6rem .75rem;
+  border: 1px solid var(--border-color); border-radius: var(--radius); cursor: pointer; }
+.extra-option:has(input:checked) { border-color: var(--primary-color); }
+.extra-option input { width: 1.1rem; height: 1.1rem; accent-color: var(--primary-color); grid-row: span 2; }
+.extra-option .meta { grid-column: 2; font-size: .85rem; margin: 0; }
+.busy-list { padding: .75rem; border-left: 3px solid var(--primary-color); background: var(--bg-alt); font-size: .9rem; }
+.busy-list p, .busy-list ul { margin: 0; }
+.price-summary { padding: 1rem; border: 1px solid var(--primary-color); border-radius: var(--radius); background: var(--card-bg); }
+.price-summary h3 { margin-bottom: .75rem; }
+.price-summary dl { margin: 0 0 .75rem; }
+.price-summary dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0;
+  border-bottom: 1px dashed var(--border-color); }
+.price-summary dd { margin: 0; white-space: nowrap; font-weight: 600; }
+.price-summary .discount dd { color: #16a34a; }
+[data-theme="dark"] .price-summary .discount dd { color: #4ade80; }
+.price-summary .total { font-size: 1.15rem; font-weight: 700; border-bottom: 0; }
+.price-summary .total dd { color: var(--primary-color); }
+.price-summary .deposit { color: var(--muted-color); font-size: .9rem; border-bottom: 0; }
+.price-summary .meta { margin: .25rem 0 0; font-size: .85rem; }
+.price-summary-empty { padding: .75rem; color: var(--muted-color); border: 1px dashed var(--border-color); border-radius: var(--radius); margin: 0; }
+.notice { padding: .75rem 1rem; border-left: 3px solid var(--primary-color); background: var(--bg-alt); }
+@media (min-width: 768px) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+  .extras-grid { grid-template-columns: 1fr 1fr; }
+}
