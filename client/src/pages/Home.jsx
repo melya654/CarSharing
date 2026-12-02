@@ -27,7 +27,7 @@ export default function Home({ compare }) {
   const { data: pricing } = useFetch(PRICING_URL, PRICING_FALLBACK);
   const { reviews, ratings } = useReviews();
   const cars = data || [];
-  const popular = cars.filter(c => c.available > 0 && c.badge).slice(0, 3);
+  const popular = cars.filter(c => c.available > 0 && c.badge).slice(0, 4);
   const cheapest = cars.length ? Math.min(...cars.map(c => c.pricePerDay)) : null;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const carTitle = id => cars.find(c => c.id === id)?.title;
@@ -57,7 +57,6 @@ export default function Home({ compare }) {
         <div className="panel panel-pine hero-visual">
           <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7, флагман автопарку AUTOM"
             width="640" height="360" fetchPriority="high" />
-          {cheapest && <p className="hero-badge"><span>від</span> {money(cheapest)} <span>за добу</span></p>}
         </div>
       </section>
 
@@ -73,7 +72,6 @@ export default function Home({ compare }) {
       <section className="section" aria-labelledby="classes-title">
         <div className="section-head">
           <h2 id="classes-title">Автопарк</h2>
-          <p>Від економу для міста до преміуму для свята. Ціни за добу, з годинним тарифом і знижками за тривалість.</p>
         </div>
         {loading && <Loader />}
         {error && <ErrorMessage text={error} onRetry={reload} />}
@@ -105,7 +103,6 @@ export default function Home({ compare }) {
         <section className="section" aria-labelledby="finder-title">
           <div className="section-head">
             <h2 id="finder-title">Яке авто підійде</h2>
-            <p>Скажіть, скільки вас і куди їдете, а ми підкажемо клас і конкретне авто з автопарку.</p>
           </div>
           <CarFinder cars={cars} />
         </section>
@@ -114,7 +111,6 @@ export default function Home({ compare }) {
       <section className="section" aria-labelledby="who-title">
         <div className="section-head">
           <h2 id="who-title">Для себе і для бізнесу</h2>
-          <p>Оренда на вихідні чи автопарк для компанії: умови однаково прозорі.</p>
         </div>
         <div className="duo">
           <article className="panel panel-sand">

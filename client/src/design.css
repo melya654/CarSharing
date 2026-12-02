@@ -322,3 +322,6 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
   .class-grid > *, .popular .car-grid > * { scroll-snap-align: start; }
   .class-tile img { margin: .25rem 0; }
 }
+/* Популярні авто: рівна сітка 2 або 4 картки, без «зайвої» в останньому ряду */
+@media (min-width: 640px) { .popular .car-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .popular .car-grid { grid-template-columns: repeat(4, 1fr); } }
