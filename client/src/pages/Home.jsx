@@ -7,7 +7,7 @@ import { CAR_CLASSES } from '../utils/filterCars';
 import { money } from '../utils/validation';
 import CarList from '../components/CarList';
 import CarFinder from '../components/CarFinder';
-import RouteMap from '../components/RouteMap';
+import DeliveryMap from '../components/DeliveryMap';
 import AddressCard from '../components/AddressCard';
 import Glyph from '../components/Glyph';
 import Rating from '../components/Rating';
@@ -30,6 +30,7 @@ export default function Home({ compare }) {
   const popular = cars.filter(c => c.available > 0 && c.badge).slice(0, 4);
   const cheapest = cars.length ? Math.min(...cars.map(c => c.pricePerDay)) : null;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+  const heroCar = cars.find(c => c.image?.includes('audi-rs7'));
   const carTitle = id => cars.find(c => c.id === id)?.title;
 
   // Плитка на кожен клас: скільки авто, ціна від і найяскравіше авто класу для фото
@@ -55,8 +56,10 @@ export default function Home({ compare }) {
           <div className="hero-rating">{reviews.length > 0 && <Rating value={avg} count={reviews.length} />}</div>
         </div>
         <div className="panel panel-pine hero-visual">
-          <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7, флагман автопарку AUTOM"
-            width="640" height="360" fetchPriority="high" />
+          <Link className="hero-car-link" to={heroCar ? `/cars/${heroCar.id}` : '/cars'}>
+            <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7, флагман автопарку AUTOM"
+              width="640" height="360" fetchPriority="high" />
+          </Link>
         </div>
       </section>
 
@@ -77,16 +80,19 @@ export default function Home({ compare }) {
         {error && <ErrorMessage text={error} onRetry={reload} />}
         <div className="class-grid">
           {classes.map((c, i) => (
-            <Link key={c.name} to={`/cars?class=${encodeURIComponent(c.name)}`}
-              className={'class-tile ' + (i % 2 ? 'panel-sage' : 'panel-sand')}>
-              <span className="class-name">{c.name}</span>
+            <article key={c.name} className={'class-tile ' + (i % 2 ? 'panel-sage' : 'panel-sand')}>
+              {/* назва веде в каталог класу (клікабельна вся плитка), фото веде на сторінку цього авто */}
+              <Link className="class-name class-link" to={`/cars?class=${encodeURIComponent(c.name)}`}>{c.name}</Link>
               <span className="class-note">{CLASS_NOTE[c.name]}</span>
-              <img src={'/' + c.hero.image} alt="" width="400" height="225" loading="lazy" />
+              <Link className="class-car" to={`/cars/${c.hero.id}`}>
+                <img src={'/' + c.hero.image} alt={c.hero.alt} width="400" height="225" loading="lazy" />
+                <span className="class-car-name">{c.hero.title}</span>
+              </Link>
               <span className="class-chips">
                 <span className="chip chip-light">{c.count} авто</span>
                 <span className="chip chip-light">від {money(c.from)}</span>
               </span>
-            </Link>
+            </article>
           ))}
           {cars.length > 0 && (
             <Link to="/cars" className="class-tile panel-pine class-all">
@@ -158,10 +164,10 @@ export default function Home({ compare }) {
           <div className="panel panel-sand delivery">
             <div>
               <h2 id="delivery-title">Подаємо по всій області</h2>
-              <p>По Івано-Франківську, на вокзал і в аеропорт авто привеземо безкоштовно. За межами міста рахуємо кілометри від офісу: {pricing.delivery.pricePerKm} грн за км в один бік.</p>
+              <p>По Івано-Франківську, на вокзал і в аеропорт авто привеземо безкоштовно. За межами міста рахуємо кілометри від офісу: {pricing.delivery.pricePerKm} грн за км в один бік. Оберіть місто або клацніть будь-де на схемі, і ціна порахується сама.</p>
               <p><Link to="/terms#delivery">Таблиця відстаней і цін</Link></p>
             </div>
-            <RouteMap delivery={pricing.delivery} />
+            <DeliveryMap delivery={pricing.delivery} />
           </div>
         </section>
       )}

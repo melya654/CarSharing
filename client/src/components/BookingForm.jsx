@@ -20,8 +20,12 @@ const initial = () => ({
   name: '', email: '', phone: '+380', carId: '', ...defaultDates(), delivery: 'ivano-frankivsk', extras: [], message: '', agree: false,
 });
 
-export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
-  const [values, setValues] = useState(() => ({ ...initial(), carId: String(defaultCarId || '') }));
+export default function BookingForm({ cars = [], pricing, defaultCarId = '', defaultDelivery = '' }) {
+  // ?delivery=bukovel з мапи на головній: підставляємо місце подачі, якщо воно є в тарифах
+  const knownPlace = (pricing?.delivery?.places || []).some(p => p.id === defaultDelivery);
+  const [values, setValues] = useState(() => ({
+    ...initial(), carId: String(defaultCarId || ''), ...(knownPlace ? { delivery: defaultDelivery } : {}),
+  }));
   const [touched, setTouched] = useState({});
   const [sending, setSending] = useState(false);
   const [serverErrors, setServerErrors] = useState({});

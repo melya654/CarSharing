@@ -7,7 +7,10 @@ export default function CarCard({ car, rating, inCompare, compareFull, onToggleC
   return (
     <article className="card">
       <div className="card-img">
-        <img src={'/' + car.image} alt={car.alt} width="400" height="225" loading="lazy" />
+        {/* фото теж веде на сторінку авто; для читачів екрана вистачає посилання в назві */}
+        <Link to={`/cars/${car.id}`} tabIndex={-1} aria-hidden="true">
+          <img src={'/' + car.image} alt="" width="400" height="225" loading="lazy" />
+        </Link>
         {car.badge && <span className="car-badge">{car.badge}</span>}
       </div>
       <div className="card-info">
