@@ -20,7 +20,8 @@ async function request(url, options = {}) {
     body: options.body && JSON.stringify(options.body),
   });
   const json = res.status === 204 ? {} : await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, ...json };
+  // масиви повертаємо в полі data, об'єкти розгортаємо (id, errors, error…)
+  return Array.isArray(json) ? { ok: res.ok, status: res.status, data: json } : { ok: res.ok, status: res.status, ...json };
 }
 
 // ----- Промокоди -----

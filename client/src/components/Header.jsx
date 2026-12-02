@@ -30,6 +30,7 @@ export default function Header({ compareCount }) {
         <NavLink to="/compare" onClick={close}>
           Порівняння{compareCount > 0 && <span className="badge">{compareCount}</span>}
         </NavLink>
+        <NavLink to="/terms" onClick={close}>Умови</NavLink>
         <NavLink to="/contacts" onClick={close}>Бронювання</NavLink>
       </nav>
 

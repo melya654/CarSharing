@@ -1,6 +1,6 @@
 // Service worker: кешуємо статику, для навігації без мережі показуємо offline.html
-const CACHE = 'autom-v1';
-const STATIC = ['/', '/offline.html', '/cars.json', '/manifest.webmanifest', '/images/icon-192.png'];
+const CACHE = 'autom-v2';
+const STATIC = ['/', '/offline.html', '/cars.json', '/pricing.json', '/reviews.json', '/manifest.webmanifest', '/images/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(STATIC)));

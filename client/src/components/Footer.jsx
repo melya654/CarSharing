@@ -7,6 +7,12 @@ export default function Footer() {
       <p>
         <a href="https://github.com/melya654/CarSharing" target="_blank" rel="noreferrer">GitHub</a>
         {' · '}
+        <Link to="/terms">Умови оренди</Link>
+        {' · '}
+        <Link to="/terms#faq">FAQ</Link>
+        {' · '}
+        <Link to="/booking-status">Статус заявки</Link>
+        {' · '}
         <Link to="/contacts">Контакти</Link>
       </p>
     </footer>

@@ -168,3 +168,92 @@ main { min-height: 100vh; }
   .field-row { grid-template-columns: 1fr 1fr; }
   .extras-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== Бейджі, рейтинг, ціни ===== */
+.card-img { position: relative; margin: 0; }
+.car-badge { position: absolute; top: .6rem; left: .6rem; padding: .2rem .6rem; border-radius: 1rem; font-size: .8rem; font-weight: 700;
+  background: var(--primary-color); color: #fff; }
+[data-theme="dark"] .car-badge { color: #0b0b0c; }
+.rating { margin: 0 0 .25rem; font-weight: 600; }
+.rating span[aria-hidden] { color: #f59e0b; letter-spacing: 1px; }
+.price-hour { font-size: .85rem; font-weight: 400; color: var(--muted-color); }
+.price-facts { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--muted-color); font-size: .95rem; }
+
+/* ===== Блок довіри, акції, відгуки ===== */
+.trust-grid, .promo-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.trust-grid li, .promo-grid li { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; background: var(--card-bg);
+  border: 1px solid var(--border-color); border-radius: var(--radius); }
+.trust-icon { font-size: 1.5rem; }
+.trust-grid .meta { margin: 0; }
+.promo-grid strong { font-size: 2rem; color: var(--primary-color); line-height: 1.1; }
+.reviews-grid { grid-template-columns: 1fr; }
+.car-reviews { margin-top: 2.5rem; }
+
+/* ===== Умови і FAQ ===== */
+.conditions { display: grid; gap: .75rem; margin: 0 0 2rem; grid-template-columns: 1fr; }
+.conditions div { padding: 1rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); }
+.conditions dt { font-weight: 700; color: var(--primary-color); margin-bottom: .25rem; }
+.conditions dd { margin: 0; }
+.faq details { border: 1px solid var(--border-color); border-radius: var(--radius); margin-bottom: .5rem; background: var(--card-bg); }
+.faq summary { padding: .9rem 1rem; font-weight: 600; cursor: pointer; }
+.faq summary:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.faq details p { padding: 0 1rem 1rem; margin: 0; }
+
+/* ===== Статус заявки ===== */
+.status-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; }
+.status-steps li { padding: .3rem .7rem; border-radius: 1rem; border: 1px solid var(--border-color); font-size: .85rem; color: var(--muted-color); }
+.status-steps li.done { border-color: var(--primary-color); color: var(--text-color); font-weight: 600; }
+.status-steps li[aria-current] { background: var(--primary-color); color: #fff; }
+[data-theme="dark"] .status-steps li[aria-current] { color: #0b0b0c; }
+.my-bookings { margin-top: 2rem; }
+.my-bookings ul { padding-left: 0; list-style: none; display: grid; gap: .5rem; }
+.review-form { margin-top: 1.5rem; }
+.stars-input { display: flex; gap: .25rem; }
+.stars-input label { cursor: pointer; font-size: 1.75rem; color: #f59e0b; }
+.stars-input input { position: absolute; opacity: 0; }
+.stars-input label:has(input:focus-visible) { outline: 2px solid var(--primary-color); border-radius: 4px; }
+
+/* ===== Месенджери ===== */
+.messengers { position: fixed; right: 1rem; bottom: 5rem; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+.messengers-list { list-style: none; margin: 0; padding: .5rem; display: grid; gap: .25rem; background: var(--card-bg);
+  border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.messengers-list a { display: block; padding: .4rem .75rem; }
+.messengers-toggle { display: inline-flex; gap: .4rem; align-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+@media (max-width: 767px) {
+  .messengers { bottom: 4.5rem; right: .75rem; }
+  .messengers-toggle { width: 3rem; height: 3rem; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.25rem; }
+  .messengers-label { display: none; }
+}
+
+/* ===== Адмінка ===== */
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-bottom: 1rem; }
+.stats div { display: flex; flex-direction: column; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); }
+.stats strong { font-size: 1.5rem; color: var(--primary-color); }
+.stats span { font-size: .85rem; color: var(--muted-color); }
+.admin-filter { max-width: 280px; }
+.admin-login { max-width: 400px; }
+.admin-login input { width: 100%; padding: .7rem .8rem; font: inherit; color: var(--text-color); background: var(--card-bg);
+  border: 1px solid var(--border-color); border-radius: var(--radius); }
+.admin-table td { font-size: .9rem; }
+.status { display: inline-block; padding: .15rem .55rem; border-radius: 1rem; font-size: .8rem; font-weight: 700; border: 1px solid currentColor; }
+.status-new { color: #d97706; }
+.status-confirmed { color: #2563eb; }
+.status-active { color: #7c3aed; }
+.status-completed { color: #16a34a; }
+.status-cancelled { color: var(--muted-color); }
+[data-theme="dark"] .status-confirmed { color: #60a5fa; }
+[data-theme="dark"] .status-active { color: #a78bfa; }
+[data-theme="dark"] .status-completed { color: #4ade80; }
+.status-actions { display: flex; flex-wrap: wrap; gap: .25rem; }
+
+@media (min-width: 768px) {
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .promo-grid, .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+  .conditions { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1280px) {
+  .trust-grid { grid-template-columns: repeat(4, 1fr); }
+}

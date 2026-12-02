@@ -1,16 +1,24 @@
 import { Link } from 'react-router-dom';
+import Rating from './Rating';
 
-export default function CarCard({ car, inCompare, compareFull, onToggleCompare }) {
+export default function CarCard({ car, rating, inCompare, compareFull, onToggleCompare }) {
   const disabled = !inCompare && compareFull;
 
   return (
     <article className="card">
-      <img src={'/' + car.image} alt={car.alt} width="400" height="225" loading="lazy" />
+      <div className="card-img">
+        <img src={'/' + car.image} alt={car.alt} width="400" height="225" loading="lazy" />
+        {car.badge && <span className="car-badge">{car.badge}</span>}
+      </div>
       <div className="card-info">
         <p className="meta">{car.body} · {car.year} · {car.fuel}</p>
         <h3><Link to={`/cars/${car.id}`}>{car.title}</Link></h3>
+        {rating && <Rating value={rating.avg} count={rating.count} />}
         <p className="meta">{car.transmission} · {car.power} к.с. · {car.seats} місць</p>
-        <p className="price">від {car.pricePerDay.toLocaleString('uk-UA')} грн / доба</p>
+        <p className="price">
+          від {car.pricePerDay.toLocaleString('uk-UA')} грн / доба
+          {car.pricePerHour && <span className="price-hour"> · {car.pricePerHour} грн / год</span>}
+        </p>
         <p className={car.available > 0 ? 'stock' : 'stock stock-out'}>
           {car.available > 0 ? `Вільно: ${car.available}` : 'Немає в наявності'}
         </p>

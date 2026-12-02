@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import useFetch from '../hooks/useFetch';
+import useReviews from '../hooks/useReviews';
 import useTitle from '../utils/useTitle';
 import { CARS_URL, CARS_FALLBACK } from '../api';
 import { emptyFilters, filterCars } from '../utils/filterCars';
@@ -10,6 +11,7 @@ import { Loader, ErrorMessage } from '../components/Loader';
 export default function Catalog({ compare }) {
   useTitle('Каталог авто', 'Каталог авто AUTOM: фільтр за кузовом, пальним, КПП і ціною, порівняння моделей.');
   const { data, loading, error, reload } = useFetch(CARS_URL, CARS_FALLBACK);
+  const { ratings } = useReviews();
   const [filters, setFilters] = useState(emptyFilters);
   const [search, setSearch] = useState('');
 
@@ -34,7 +36,7 @@ export default function Catalog({ compare }) {
           <Filters cars={data} filters={filters} onChange={setFilters} onReset={() => setFilters(emptyFilters)} />
           <h2 className="sr-only">Результати пошуку</h2>
           <p className="meta" aria-live="polite">Знайдено авто: {visible.length}</p>
-          <CarList cars={visible} compare={compare} />
+          <CarList cars={visible} compare={compare} ratings={ratings} />
         </>
       )}
     </section>
