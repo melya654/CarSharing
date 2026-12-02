@@ -148,7 +148,7 @@ export default function Home({ compare }) {
       </section>
 
       {popular.length > 0 && (
-        <section className="section" aria-labelledby="popular-title">
+        <section className="section popular" aria-labelledby="popular-title">
           <div className="section-head">
             <h2 id="popular-title">Популярні зараз</h2>
             <p><Link to="/cars">Увесь автопарк</Link></p>

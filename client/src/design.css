@@ -302,3 +302,23 @@ fieldset { border-radius: var(--radius-lg); }
 
 /* кнопки-посилання всередині тексту не підкреслюємо */
 p a.btn, li a.btn, dd a.btn { text-decoration: none; }
+
+/* ---- Доопрацювання дизайну ---- */
+/* Картка авто: коротша назва, ціна за добу і за годину окремими рядками */
+.card h3 { font-size: 1.05rem; line-height: 1.3; }
+.card .price { margin-bottom: .35rem; }
+.card .price-hour { display: block; margin-top: .15rem; }
+.route-label { font-size: 13px; }
+/* Кнопка «Написати нам» не перекриває останній рядок футера */
+.site-footer { padding-bottom: 5.5rem; }
+
+/* Телефон: плитки класів і популярні авто гортаються вбік, а не стоять стовпчиком */
+@media (max-width: 639px) {
+  .class-grid, .popular .car-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    padding-bottom: .75rem; scrollbar-width: thin;
+  }
+  .class-grid > *, .popular .car-grid > * { scroll-snap-align: start; }
+  .class-tile img { margin: .25rem 0; }
+}
