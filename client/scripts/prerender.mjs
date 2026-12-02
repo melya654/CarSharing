@@ -28,7 +28,12 @@ function resolve(url) {
 
 const routes = ['/', '/cars', '/compare', '/contacts', '/terms', '/booking-status', ...cars.map(c => `/cars/${c.id}`)];
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Шрифти заголовків і тексту (кирилиця) вантажимо одразу, щоб текст не «стрибав» після заміни шрифту
+const fonts = fs.readdirSync(path.join(dist, 'assets'))
+  .filter(f => /^(unbounded-650|commissioner-420)-cyrillic-.*\.woff2$/.test(f))
+  .map(f => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+  .replace('</head>', process.env.NO_FONT_PRELOAD ? '</head>' : `  ${fonts}\n  </head>`);
 // Порожня оболонка для сторінок без пререндеру (адмінка, 404): vercel.json веде на неї
 fs.writeFileSync(path.join(dist, 'app.html'), template);
 
@@ -54,13 +59,15 @@ for (const url of routes) {
   const head = globalThis.__AUTOM_SSR__.head;
 
   let page = template.replace('<div id="root"></div>',
-    `<div id="root">${html}</div><script>window.__AUTOM_DATA__=${safeJson(used)}</script>`);
-  // Сторінку вже видно з HTML, тому JavaScript вантажимо після події load (або через 3 с):
-  // він не конкурує з картинками першого екрана, а посилання до того працюють як звичайні.
+    `<div id="root">${html}</div><script>window.__AUTOM_DATA__=${safeJson(used)};window.__AUTOM_ROUTE__=${JSON.stringify(url)}</script>`);
+  // Сторінку вже видно з HTML, тому JavaScript вантажимо, коли браузер відмалював найбільший
+  // елемент першого екрана (LCP), або одразу при першій дії користувача, або щонайпізніше через 4 с.
+  // Так JS не конкурує з першим кадром, а посилання до того працюють як звичайні.
   page = page.replace(/\s*<link rel="modulepreload"[^>]*>/g, '')
     .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/,
       (_, src) => `<script type="module">let s=()=>{if(!s.d){s.d=1;import(${JSON.stringify(src)})}};` +
-        `document.readyState==='complete'?s():addEventListener('load',s,{once:true});setTimeout(s,3000)</script>`);
+        `try{new PerformanceObserver(()=>setTimeout(s,150)).observe({type:'largest-contentful-paint',buffered:true})}catch(e){addEventListener('load',s)}` +
+        `['pointerdown','keydown','touchstart','scroll'].forEach(e=>addEventListener(e,s,{once:true,passive:true}));setTimeout(s,4000)</script>`);
   if (head?.title) page = page.replace(/<title>[^<]*<\/title>/, `<title>${escape(head.title)} | AUTOM</title>`);
   if (head?.description) page = page.replace(/(<meta name="description" content=")[^"]*(")/, `$1${escape(head.description)}$2`);
 

@@ -3,6 +3,7 @@ import useFetch from '../hooks/useFetch';
 import useTitle from '../utils/useTitle';
 import { CARS_URL, CARS_FALLBACK, PRICING_URL, PRICING_FALLBACK, DEMO } from '../api';
 import BookingForm from '../components/BookingForm';
+import AddressCard from '../components/AddressCard';
 import { useMounted } from '../utils/ssr';
 import { Loader, ErrorMessage } from '../components/Loader';
 
@@ -23,13 +24,7 @@ export default function Contacts() {
       )}
       <div className="contacts-wrap">
         <div className="contact-info">
-          <h2>Офіс AUTOM</h2>
-          <address>
-            <p>м. Івано-Франківськ, вул. Незалежності, 1</p>
-            <p><a href="tel:+380501234567">+380 50 123 45 67</a></p>
-            <p><a href="mailto:hello@autom.ua">hello@autom.ua</a></p>
-            <p>Щодня 08:00–22:00</p>
-          </address>
+          <AddressCard heading="h2" />
           <iframe
             title="Мапа: офіс AUTOM"
             src="https://www.openstreetmap.org/export/embed.html?bbox=24.70%2C48.91%2C24.73%2C48.93&amp;layer=mapnik"

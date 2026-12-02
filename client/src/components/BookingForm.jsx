@@ -6,7 +6,7 @@ import { createBooking, getBusy, getPromo, rememberBooking } from '../api';
 import PriceSummary from './PriceSummary';
 import Modal from './Modal';
 
-// Типові дати: завтра 10:00 → післязавтра 10:00
+// Типові дати: завтра 10:00, кінець через добу
 function defaultDates() {
   const start = new Date();
   start.setDate(start.getDate() + 1);
@@ -130,7 +130,7 @@ export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
             <label htmlFor="carId">Авто *</label>
             <select id="carId" name="carId" required value={values.carId} onChange={handleChange} onBlur={handleBlur}
               aria-invalid={!!err('carId')} aria-describedby={describe('carId')}>
-              <option value="">— Оберіть авто —</option>
+              <option value="">Оберіть авто</option>
               {cars.map(c => (
                 <option key={c.id} value={c.id} disabled={c.available < 1}>
                   {c.title}: {c.pricePerDay} грн/доба{c.pricePerHour ? `, ${c.pricePerHour} грн/год` : ''}{c.available < 1 ? ' (зайнято)' : ''}
@@ -159,7 +159,7 @@ export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
           {busy.length > 0 && (
             <div className="busy-list">
               <p><strong>Вже заброньовано</strong> (вільних машин цієї моделі: {car?.available}):</p>
-              <ul>{busy.map(b => <li key={b.start}>{formatDateTime(b.start)} — {formatDateTime(b.end)}</li>)}</ul>
+              <ul>{busy.map(b => <li key={b.start}>{formatDateTime(b.start)} – {formatDateTime(b.end)}</li>)}</ul>
             </div>
           )}
           {noFreeCar && <p className="field-error" role="alert">На ці дати всі {car.title} зайняті. Оберіть інші дати.</p>}
@@ -265,7 +265,7 @@ export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
             Щоб забронювати, зателефонуйте: <a href="tel:+380501234567">+380 50 123 45 67</a>.</p>
         ) : result && (
           <>
-            <p>{result.carTitle}, {formatDateTime(result.start)} — {formatDateTime(result.end)}.</p>
+            <p>{result.carTitle}, {formatDateTime(result.start)} – {formatDateTime(result.end)}.</p>
             <p>Сума: <strong>{money(result.price.total)}</strong>, застава {money(result.price.deposit)}.</p>
             <p>Менеджер зателефонує протягом 15 хвилин. Статус можна перевірити за номером <strong>{result.id}</strong>.</p>
             <Link className="btn btn-primary" to={`/booking-status?id=${result.id}`}>Перевірити статус</Link>

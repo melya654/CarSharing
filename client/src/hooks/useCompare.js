@@ -1,23 +1,27 @@
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 
 const KEY = 'compare';
 export const MAX_COMPARE = 3;
 
 // Список id авто для порівняння, зберігається в localStorage.
 // Читаємо після монтування, щоб перший рендер збігався з пререндереним HTML.
+// startTransition: оновлення не перериває «оживлення» сторінки (hydration),
+// інакше React викинув би готовий HTML і перемалював сторінку.
 export default function useCompare() {
   const [ids, setIds] = useState([]);
-  const [loaded, setLoaded] = useState(false);
+  const skipSave = useRef(true);
 
   useEffect(() => {
-    try { setIds(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* приватний режим */ }
-    setLoaded(true);
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch { /* приватний режим */ }
+    if (saved.length) startTransition(() => setIds(saved));
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
+    // перший запуск з порожнім списком нічого не зберігає, щоб не стерти збережене
+    if (skipSave.current) { skipSave.current = false; return; }
     try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch { /* приватний режим */ }
-  }, [ids, loaded]);
+  }, [ids]);
 
   function toggle(id) {
     setIds(prev => {

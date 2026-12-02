@@ -101,7 +101,7 @@ function StatusCard({ booking }) {
     <article className="price-summary">
       <h2>{booking.id}: {booking.statusText}</h2>
       <p><Link to={`/cars/${booking.carId}`}>{booking.carTitle}</Link></p>
-      <p>{formatDateTime(booking.start)} — {formatDateTime(booking.end)}</p>
+      <p>{formatDateTime(booking.start)} – {formatDateTime(booking.end)}</p>
       {booking.delivery && <p>Подача: {booking.delivery}</p>}
       <p>Сума: <strong>{money(booking.total)}</strong>, застава {money(booking.deposit)}</p>
       {booking.status === 'cancelled' ? (

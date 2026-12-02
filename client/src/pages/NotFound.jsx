@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <section className="section center">
       <h1 className="page-title">404</h1>
-      <p>Такої сторінки немає. Можливо, авто вже поїхало 🙂</p>
+      <p>Такої сторінки немає. Можливо, авто вже поїхало</p>
       <Link className="btn btn-primary" to="/">На головну</Link>
     </section>
   );

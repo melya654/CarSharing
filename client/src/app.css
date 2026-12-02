@@ -216,14 +216,14 @@ main { min-height: 100vh; }
 .stars-input label:has(input:focus-visible) { outline: 2px solid var(--primary-color); border-radius: 4px; }
 
 /* ===== Месенджери ===== */
-.messengers { position: fixed; right: 1rem; bottom: 5rem; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+.messengers { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
 .messengers-list { list-style: none; margin: 0; padding: .5rem; display: grid; gap: .25rem; background: var(--card-bg);
   border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .messengers-list a { display: block; padding: .4rem .75rem; }
 .messengers-toggle { display: inline-flex; gap: .4rem; align-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
 @media (max-width: 767px) {
-  .messengers { bottom: 4.5rem; right: .75rem; }
-  .messengers-toggle { width: 3rem; height: 3rem; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.25rem; }
+  .messengers { bottom: .75rem; right: .75rem; }
+  .messengers-toggle { width: 2.9rem; height: 2.9rem; padding: 0 !important; justify-content: center; }
   .messengers-label { display: none; }
 }
 

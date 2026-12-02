@@ -139,7 +139,7 @@ function Bookings() {
               {visible.map(b => (
                 <tr key={b.id}>
                   <td><strong>{b.id}</strong><br /><span className="meta">{formatDateTime(b.createdAt)}</span></td>
-                  <td>{b.carTitle}<br /><span className="meta">{formatDateTime(b.start)} — {formatDateTime(b.end)}</span>
+                  <td>{b.carTitle}<br /><span className="meta">{formatDateTime(b.start)} – {formatDateTime(b.end)}</span>
                     {b.delivery && <><br /><span className="meta">Подача: {b.delivery.name}{b.delivery.km ? `, ${b.delivery.km} км (${money(b.delivery.cost)})` : ''}</span></>}
                     {b.extras.length > 0 && <><br /><span className="meta">Опції: {b.price.extras.map(e => e.name).join(', ')}</span></>}
                     {b.message && <><br /><span className="meta">«{b.message}»</span></>}
@@ -244,7 +244,7 @@ function Cars() {
               {cars.map(car => (
                 <tr key={car.id}>
                   <td>{car.id}</td><td>{car.title}{car.badge && <><br /><span className="meta">{car.badge}</span></>}</td>
-                  <td>{car.pricePerDay} / {car.pricePerHour ?? '—'}</td><td>{car.deposit ?? '—'}</td><td>{car.available}</td>
+                  <td>{car.pricePerDay} / {car.pricePerHour ?? 'немає'}</td><td>{car.deposit ?? 'немає'}</td><td>{car.available}</td>
                   <td>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => edit(car)} aria-label={`Редагувати ${car.title}`}>Редагувати</button>{' '}
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => remove(car)} aria-label={`Видалити ${car.title}`}>Видалити</button>

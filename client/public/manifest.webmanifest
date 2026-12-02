@@ -1,12 +1,12 @@
 {
-  "name": "AUTOM — прокат і каршерінг авто",
+  "name": "AUTOM: прокат і каршерінг авто",
   "short_name": "AUTOM",
   "description": "Каталог авто з фільтрами, порівнянням і онлайн-бронюванням",
   "start_url": "/",
   "display": "standalone",
   "lang": "uk",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#0f1311",
+  "theme_color": "#0f1311",
   "icons": [
     { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" },

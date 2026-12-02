@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const PHONE = '+380501234567';
 
-// Плаваюча кнопка зв'язку: Telegram, Viber, дзвінок
+// Кнопка зв'язку: Telegram, Viber, дзвінок
 export default function Messengers() {
   const [open, setOpen] = useState(false);
   return (
@@ -16,7 +16,10 @@ export default function Messengers() {
       )}
       <button type="button" className="btn btn-primary messengers-toggle" aria-expanded={open} aria-controls="messengers-list"
         aria-label={open ? 'Закрити меню зв’язку' : 'Написати нам'} onClick={() => setOpen(!open)}>
-        <span aria-hidden="true">{open ? '✕' : '💬'}</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+          strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 5h16v11H10l-4 3.5V16H4z" />}
+        </svg>
         <span className="messengers-label" aria-hidden="true">{open ? 'Закрити' : 'Написати нам'}</span>
       </button>
     </div>

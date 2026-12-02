@@ -2,73 +2,180 @@ import { Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import useReviews from '../hooks/useReviews';
 import useTitle from '../utils/useTitle';
-import { CARS_URL, CARS_FALLBACK } from '../api';
+import { CARS_URL, CARS_FALLBACK, PRICING_URL, PRICING_FALLBACK } from '../api';
+import { CAR_CLASSES } from '../utils/filterCars';
+import { money } from '../utils/validation';
 import CarList from '../components/CarList';
-import TrustBlock from '../components/TrustBlock';
+import CarFinder from '../components/CarFinder';
+import RouteMap from '../components/RouteMap';
+import AddressCard from '../components/AddressCard';
+import Glyph from '../components/Glyph';
 import Rating from '../components/Rating';
 import { Loader, ErrorMessage } from '../components/Loader';
 
+const CLASS_NOTE = {
+  'Економ': 'Для міста і щоденних справ',
+  'Комфорт': 'Кросовери, хетчбеки і пікап для Карпат',
+  'Бізнес': 'Седани з автоматом для відряджень',
+  'Преміум': 'Для подій, фотосесій і далеких поїздок',
+  'Мінівен': 'Сім і вісім місць для компанії',
+};
+
 export default function Home({ compare }) {
-  useTitle('Прокат і каршерінг авто', 'AUTOM — оренда авто погодинно та подобово в Івано-Франківську і Буковелі. Ціна з усіма опціями до бронювання.');
+  useTitle('Прокат і каршерінг авто', 'AUTOM: оренда авто погодинно та подобово в Івано-Франківську і по області. Повна ціна з опціями ще до бронювання.');
   const { data, loading, error, reload } = useFetch(CARS_URL, CARS_FALLBACK);
+  const { data: pricing } = useFetch(PRICING_URL, PRICING_FALLBACK);
   const { reviews, ratings } = useReviews();
-  const popular = (data || []).filter(c => c.available > 0).slice(0, 3);
+  const cars = data || [];
+  const popular = cars.filter(c => c.available > 0 && c.badge).slice(0, 3);
+  const cheapest = cars.length ? Math.min(...cars.map(c => c.pricePerDay)) : null;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
-  const carTitle = id => (data || []).find(c => c.id === id)?.title;
+  const carTitle = id => cars.find(c => c.id === id)?.title;
+
+  // Плитка на кожен клас: скільки авто, ціна від і найяскравіше авто класу для фото
+  const classes = CAR_CLASSES.map(name => {
+    const list = cars.filter(c => c.carClass === name);
+    if (!list.length) return null;
+    const hero = [...list].sort((a, b) => b.pricePerDay - a.pricePerDay)[0];
+    return { name, count: list.length, from: Math.min(...list.map(c => c.pricePerDay)), hero };
+  }).filter(Boolean);
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-content">
-          <h1>Авто, коли воно потрібне</h1>
+      <section className="section hero-split" aria-labelledby="hero-title">
+        <div className="panel panel-sand hero-copy">
+          <span className="chip">Власний автопарк в Івано-Франківську</span>
+          <h1 id="hero-title">Авто, коли воно потрібне</h1>
           <p>Від 2 годин до кількох місяців. Оберіть машину, порівняйте характеристики і побачте повну ціну ще до бронювання.</p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/cars">Обрати авто</Link>
-            <Link className="btn btn-outline" to="/contacts">Розрахувати вартість</Link>
+            <Link className="btn btn-dark" to="/cars">Обрати авто</Link>
+            <Link className="btn btn-line-dark" to="/contacts">Розрахувати вартість</Link>
           </div>
           {/* місце під рейтинг резервуємо одразу, щоб сторінка не стрибала (CLS) */}
           <div className="hero-rating">{reviews.length > 0 && <Rating value={avg} count={reviews.length} />}</div>
         </div>
-        <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7 — флагман автопарку AUTOM"
-          width="640" height="360" fetchPriority="high" />
+        <div className="panel panel-pine hero-visual">
+          <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7, флагман автопарку AUTOM"
+            width="640" height="360" fetchPriority="high" />
+          {cheapest && <p className="hero-badge"><span>від</span> {money(cheapest)} <span>за добу</span></p>}
+        </div>
       </section>
 
-      <section className="section" aria-labelledby="trust-title">
-        <h2 id="trust-title" className="sr-only">Чому AUTOM</h2>
-        <TrustBlock />
+      <section className="info-strip" aria-label="Коротко про сервіс">
+        <div className="info-item"><span className="info-icon"><Glyph name="pin" /></span>
+          <p><strong>Офіс і видача</strong><span>вул. Незалежності, 1</span></p></div>
+        <div className="info-item"><span className="info-icon"><Glyph name="route" /></span>
+          <p><strong>Подача по області</strong><span>по місту безкоштовно</span></p></div>
+        <div className="info-item"><span className="info-icon"><Glyph name="clock" /></span>
+          <p><strong>Від 2 годин</strong><span>до доби рахуємо погодинно</span></p></div>
       </section>
 
-      <section className="section" aria-labelledby="steps-title">
-        <h2 id="steps-title">Як це працює</h2>
-        <ol className="steps-grid">
-          <li><strong>1</strong><span>Оберіть авто в каталозі за фільтрами</span></li>
-          <li><strong>2</strong><span>Вкажіть дати й опції і побачте повну ціну</span></li>
-          <li><strong>3</strong><span>Залиште заявку, менеджер передзвонить за 15 хвилин</span></li>
-          <li><strong>4</strong><span>Заберіть авто або замовте подачу</span></li>
+      <section className="section" aria-labelledby="classes-title">
+        <div className="section-head">
+          <h2 id="classes-title">Автопарк</h2>
+          <p>Від економу для міста до преміуму для свята. Ціни за добу, з годинним тарифом і знижками за тривалість.</p>
+        </div>
+        {loading && <Loader />}
+        {error && <ErrorMessage text={error} onRetry={reload} />}
+        <div className="class-grid">
+          {classes.map((c, i) => (
+            <Link key={c.name} to={`/cars?class=${encodeURIComponent(c.name)}`}
+              className={'class-tile ' + (i % 2 ? 'panel-sage' : 'panel-sand')}>
+              <span className="class-name">{c.name}</span>
+              <span className="class-note">{CLASS_NOTE[c.name]}</span>
+              <img src={'/' + c.hero.image} alt="" width="400" height="225" loading="lazy" />
+              <span className="class-chips">
+                <span className="chip chip-light">{c.count} авто</span>
+                <span className="chip chip-light">від {money(c.from)}</span>
+              </span>
+            </Link>
+          ))}
+          {cars.length > 0 && (
+            <Link to="/cars" className="class-tile panel-pine class-all">
+              <span className="class-name">Усі авто</span>
+              <span className="class-note">Фільтри за кузовом, пальним, КПП і ціною, порівняння до трьох авто</span>
+              <span className="class-count">{cars.length}</span>
+              <span className="class-chips"><span className="chip">від {money(cheapest)} за добу</span></span>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {cars.length > 0 && (
+        <section className="section" aria-labelledby="finder-title">
+          <div className="section-head">
+            <h2 id="finder-title">Яке авто підійде</h2>
+            <p>Скажіть, скільки вас і куди їдете, а ми підкажемо клас і конкретне авто з автопарку.</p>
+          </div>
+          <CarFinder cars={cars} />
+        </section>
+      )}
+
+      <section className="section" aria-labelledby="who-title">
+        <div className="section-head">
+          <h2 id="who-title">Для себе і для бізнесу</h2>
+          <p>Оренда на вихідні чи автопарк для компанії: умови однаково прозорі.</p>
+        </div>
+        <div className="duo">
+          <article className="panel panel-sand">
+            <span className="chip">Приватним клієнтам</span>
+            <h3>Берете для себе</h3>
+            <dl className="rows rows-dark">
+              <div><dt>Мінімальна оренда</dt><dd>2 години</dd></div>
+              <div><dt>Подача по місту</dt><dd>безкоштовно</dd></div>
+              <div><dt>Скасування</dt><dd>за 24 години без оплати</dd></div>
+              <div><dt>Перша оренда</dt><dd>−10% з FIRST10</dd></div>
+            </dl>
+            <Link className="btn btn-dark" to="/contacts">Розрахувати вартість</Link>
+          </article>
+          <article className="panel panel-pine">
+            <span className="chip chip-light">Компаніям</span>
+            <h3>Орендуєте для бізнесу</h3>
+            <dl className="rows">
+              <div><dt>Договір і рахунок</dt><dd>раз на місяць</dd></div>
+              <div><dt>Оренда від 26 діб</dt><dd>−30%</dd></div>
+              <div><dt>Авто з водієм</dt><dd>для гостей і подій</dd></div>
+              <div><dt>Подача</dt><dd>в офіс чи аеропорт</dd></div>
+            </dl>
+            <Link className="btn btn-light" to="/contacts">Залишити запит</Link>
+          </article>
+        </div>
+        <ol className="steps-row">
+          <li><span className="step-num">1</span><p><strong>Оберіть авто</strong><span>у каталозі чи через підбір вище</span></p></li>
+          <li><span className="step-num">2</span><p><strong>Вкажіть дати й опції</strong><span>повну ціну видно одразу</span></p></li>
+          <li><span className="step-num">3</span><p><strong>Отримайте ключі</strong><span>в офісі або з подачею</span></p></li>
         </ol>
       </section>
 
-      <section className="section section-alt" aria-labelledby="popular-title">
-        <h2 id="popular-title">Популярні зараз</h2>
-        {loading && <Loader />}
-        {error && <ErrorMessage text={error} onRetry={reload} />}
-        {data && <CarList cars={popular} compare={compare} ratings={ratings} />}
-        <p className="center more-link"><Link className="btn btn-ghost" to="/cars">Увесь автопарк →</Link></p>
-      </section>
+      {popular.length > 0 && (
+        <section className="section" aria-labelledby="popular-title">
+          <div className="section-head">
+            <h2 id="popular-title">Популярні зараз</h2>
+            <p><Link to="/cars">Увесь автопарк</Link></p>
+          </div>
+          <CarList cars={popular} compare={compare} ratings={ratings} />
+        </section>
+      )}
 
-      <section className="section" aria-labelledby="promo-title">
-        <h2 id="promo-title">Акції</h2>
-        <ul className="promo-grid">
-          <li><strong>−10%</strong><span>на першу оренду з промокодом <code>FIRST10</code></span></li>
-          <li><strong>−15%</strong><span>якщо бронюєте за 14 днів і раніше</span></li>
-          <li><strong>до −30%</strong><span>за тривалу оренду: від 4, 10 і 26 діб</span></li>
-        </ul>
-        <p className="center more-link"><Link to="/terms">Усі умови і тарифи →</Link></p>
-      </section>
+      {pricing?.delivery && (
+        <section className="section" aria-labelledby="delivery-title">
+          <div className="panel panel-sand delivery">
+            <div>
+              <h2 id="delivery-title">Подаємо по всій області</h2>
+              <p>По Івано-Франківську, на вокзал і в аеропорт авто привеземо безкоштовно. За межами міста рахуємо кілометри від офісу: {pricing.delivery.pricePerKm} грн за км в один бік.</p>
+              <p><Link to="/terms#delivery">Таблиця відстаней і цін</Link></p>
+            </div>
+            <RouteMap delivery={pricing.delivery} />
+          </div>
+        </section>
+      )}
 
       {reviews.length > 0 && (
-        <section className="section section-alt" aria-labelledby="reviews-title">
-          <h2 id="reviews-title">Відгуки клієнтів</h2>
+        <section className="section" aria-labelledby="reviews-title">
+          <div className="section-head">
+            <h2 id="reviews-title">Відгуки клієнтів</h2>
+            <p>Публікуємо лише відгуки після завершеної оренди.</p>
+          </div>
           <ul className="reviews-list reviews-grid">
             {reviews.slice(0, 3).map(r => (
               <li key={r.id}>
@@ -80,6 +187,25 @@ export default function Home({ compare }) {
           </ul>
         </section>
       )}
+
+      <section className="section" aria-labelledby="office-title">
+        <div className="section-head">
+          <h2 id="office-title">Приїжджайте в офіс</h2>
+          <p>Тут можна оглянути авто, підписати договір і забрати ключі.</p>
+        </div>
+        <div className="duo duo-wide">
+          <AddressCard />
+          <article className="panel panel-sage promo-card">
+            <span className="chip chip-light">Акції</span>
+            <dl className="rows rows-dark">
+              <div><dt>Перша оренда</dt><dd>−10%, код FIRST10</dd></div>
+              <div><dt>Бронювання за 14 днів</dt><dd>−15%</dd></div>
+              <div><dt>Від 4 / 10 / 26 діб</dt><dd>−10 / 20 / 30%</dd></div>
+            </dl>
+            <p><Link to="/terms">Усі умови і тарифи</Link></p>
+          </article>
+        </div>
+      </section>
     </>
   );
 }
