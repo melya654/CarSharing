@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import useTitle from '../utils/useTitle';
 import { DEMO, getBookingStatus, getMyBookings, sendReview } from '../api';
 import { formatDateTime, money } from '../utils/validation';
+import { useMounted } from '../utils/ssr';
+import { Loader } from '../components/Loader';
 
 const STEPS = ['new', 'confirmed', 'active', 'completed'];
 const STEP_TEXT = { new: 'Нова', confirmed: 'Підтверджена', active: 'Авто видано', completed: 'Завершена' };
@@ -24,6 +26,8 @@ export default function BookingStatus() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const mounted = useMounted();
+
   async function check(e, entry) {
     e?.preventDefault();
     const bid = entry?.id || id;
@@ -40,6 +44,11 @@ export default function BookingStatus() {
     } finally {
       setLoading(false);
     }
+  }
+
+  // номер з адреси і «мої заявки» з localStorage відомі тільки в браузері
+  if (!mounted) {
+    return <section className="section"><h1 className="page-title">Статус заявки</h1><Loader /></section>;
   }
 
   return (
@@ -92,7 +101,7 @@ function StatusCard({ booking }) {
     <article className="price-summary">
       <h2>{booking.id}: {booking.statusText}</h2>
       <p><Link to={`/cars/${booking.carId}`}>{booking.carTitle}</Link></p>
-      <p>{formatDateTime(booking.start)} — {formatDateTime(booking.end)}</p>
+      <p>{formatDateTime(booking.start)} – {formatDateTime(booking.end)}</p>
       {booking.delivery && <p>Подача: {booking.delivery}</p>}
       <p>Сума: <strong>{money(booking.total)}</strong>, застава {money(booking.deposit)}</p>
       {booking.status === 'cancelled' ? (

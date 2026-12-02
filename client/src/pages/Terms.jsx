@@ -95,7 +95,7 @@ export default function Terms() {
                     {pricing.delivery.places.map(p => (
                       <tr key={p.id}>
                         <td>{p.name}</td>
-                        <td>{p.km ? `${p.km} км` : '—'}</td>
+                        <td>{p.km ? `${p.km} км` : 'у місті'}</td>
                         <td>{p.km ? money(p.km * pricing.delivery.pricePerKm) : 'безкоштовно'}</td>
                       </tr>
                     ))}

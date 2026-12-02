@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:carsharing-green.vercel.app:api:autom-api",
+      "displayName": "AUTOM REST API",
+      "type": "application/json",
+      "url": "https://autom-api.onrender.com/api/cars",
+      "description": "Публічний REST API: список авто з цінами і наявністю, тарифи, відгуки, створення заявки на бронювання і перевірка її статусу.",
+      "capabilities": [
+        "CarCatalog",
+        "Pricing",
+        "Booking",
+        "BookingStatus"
+      ],
+      "tags": [
+        "rest-api",
+        "json",
+        "car-rental"
+      ],
+      "representativeQueries": [
+        "які авто з автоматом є в наявності",
+        "ціна BMW X5 за добу",
+        "перевірити статус заявки на оренду"
+      ],
+      "updatedAt": "2026-12-02T00:00:00Z"
+    }
+  ]
+}

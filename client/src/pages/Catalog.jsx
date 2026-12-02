@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import useReviews from '../hooks/useReviews';
 import useTitle from '../utils/useTitle';
@@ -14,6 +15,13 @@ export default function Catalog({ compare }) {
   const { ratings } = useReviews();
   const [filters, setFilters] = useState(emptyFilters);
   const [search, setSearch] = useState('');
+  const [params] = useSearchParams();
+  const classParam = params.get('class') || '';
+
+  // плитки класів на головній і посилання у футері ведуть сюди з ?class=...
+  useEffect(() => {
+    setFilters(f => (f.carClass === classParam ? f : { ...f, carClass: classParam }));
+  }, [classParam]);
 
   // debounce 300 мс для поля пошуку, щоб не фільтрувати на кожну літеру
   useEffect(() => {

@@ -32,7 +32,7 @@ export default function CarDetails({ compare }) {
 
   const inCompare = compare.ids.includes(car.id);
   const specs = [
-    ['Марка', car.brand], ['Клас', car.carClass || '—'], ['Рік випуску', car.year], ['Кузов', car.body], ['Пальне', car.fuel],
+    ['Марка', car.brand], ['Клас', car.carClass || 'не вказано'], ['Рік випуску', car.year], ['Кузов', car.body], ['Пальне', car.fuel],
     ['КПП', car.transmission], ['Потужність', `${car.power} к.с.`], ['Місць', car.seats],
     ['Вільно зараз', car.available],
   ];
@@ -80,7 +80,7 @@ export default function CarDetails({ compare }) {
           {busy.length > 0 && (
             <div className="busy-list">
               <p><strong>Заброньовано на дати:</strong></p>
-              <ul>{busy.slice(0, 5).map(b => <li key={b.start}>{formatDateTime(b.start)} — {formatDateTime(b.end)}</li>)}</ul>
+              <ul>{busy.slice(0, 5).map(b => <li key={b.start}>{formatDateTime(b.start)} – {formatDateTime(b.end)}</li>)}</ul>
             </div>
           )}
           <div className="card-actions">
@@ -88,7 +88,7 @@ export default function CarDetails({ compare }) {
               ? <Link className="btn btn-primary" to={`/contacts?car=${car.id}`}>Розрахувати і забронювати</Link>
               : <span className="stock stock-out">Немає в наявності</span>}
             <button type="button" className="btn btn-ghost" onClick={() => compare.toggle(car.id)}>
-              {inCompare ? '✓ У порівнянні' : '+ До порівняння'}
+              {inCompare ? 'У порівнянні' : 'До порівняння'}
             </button>
           </div>
         </div>
