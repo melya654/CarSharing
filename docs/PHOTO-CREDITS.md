@@ -1,14 +1,13 @@
 # Джерела фото авто
 
-Фото 12 авто (id 9–20) взято з [Wikimedia Commons](https://commons.wikimedia.org) під вільними ліцензіями.
+Фото 11 авто (id 10–20) взято з [Wikimedia Commons](https://commons.wikimedia.org) під вільними ліцензіями.
 Зміни: прибрано фон (локально, моделлю @imgly/background-removal-node), обрізано, зменшено до 600 px, конвертовано у WebP.
-Номерні знаки розмито. Прозорі поля навколо всіх фото обрізано, щоб авто однаково заповнювали картку. Щоб усі авто в каталозі стояли передом уліво, частину фото віддзеркалено (Golf 8, Kia Sportage, BMW 5, BMW X5, Ford Mustang, Renault Logan, Toyota Prado, Mercedes V-Class, а також Skoda Octavia і VW Passat B6 з попередніх фото), тому написи на кузові цих авто дзеркальні.
+Номерні знаки розмито. Прозорі поля навколо всіх фото обрізано, щоб авто однаково заповнювали картку. Щоб усі авто в каталозі стояли передом уліво, частину фото віддзеркалено (Golf 8, Kia Sportage, BMW 5, BMW X5, Ford Mustang, Toyota Prado, Mercedes V-Class, а також Skoda Octavia і VW Passat B6 з попередніх фото), тому написи на кузові цих авто дзеркальні.
 Змінені зображення, як і оригінали під CC BY-SA, поширюються на тих самих умовах (CC BY-SA 4.0); фото під CC BY 3.0 і Public domain можна використовувати із зазначенням автора або вільно.
 Автор і ліцензія кожного фото також показані на сторінці авто.
 
 | Файл | Оригінал | Автор | Ліцензія |
 |---|---|---|---|
-| renault-logan.webp | [2020 Renault Logan Intens (Colombia) side view.png](https://commons.wikimedia.org/wiki/File:2020_Renault_Logan_Intens_(Colombia)_side_view.png) | Autosdeprimera | CC BY 3.0 |
 | hyundai-accent.webp | [2019 Hyundai Accent Preferred sedan in Aurora Black, Front Left, 10-05-2022.jpg](https://commons.wikimedia.org/wiki/File:2019_Hyundai_Accent_Preferred_sedan_in_Aurora_Black,_Front_Left,_10-05-2022.jpg) | Elise240SX | CC BY-SA 4.0 |
 | vw-golf-8.webp | [Volkswagen Golf VIII GTI Clubsport 45 IMG 4884.jpg](https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_GTI_Clubsport_45_IMG_4884.jpg) | Alexander Migl | CC BY-SA 4.0 |
 | nissan-leaf.webp | [Nissan Leaf (ZE1) DSC 7097.jpg](https://commons.wikimedia.org/wiki/File:Nissan_Leaf_(ZE1)_DSC_7097.jpg) | Alexander Migl | CC BY-SA 4.0 |

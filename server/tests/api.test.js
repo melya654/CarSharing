@@ -40,9 +40,9 @@ test('GET /api/cars повертає список авто', async () => {
   assert.ok(json.length >= 8);
 });
 
-test('автопарк: 20 авто, у кожного клас, ціни і застава', async () => {
+test('автопарк: 19 авто, у кожного клас, ціни і застава', async () => {
   const { json } = await api('/api/cars');
-  assert.equal(json.length, 20);
+  assert.equal(json.length, 19);
   for (const car of json) {
     assert.ok(['Економ', 'Комфорт', 'Бізнес', 'Преміум', 'Мінівен'].includes(car.carClass), car.title);
     assert.ok(car.pricePerHour > 0 && car.pricePerHour < car.pricePerDay, car.title);
