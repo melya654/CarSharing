@@ -1,42 +1,276 @@
 {
   "minHours": 2,
   "discounts": [
-    { "fromDays": 4, "percent": 10 },
-    { "fromDays": 10, "percent": 20 },
-    { "fromDays": 26, "percent": 30 }
+    {
+      "fromDays": 4,
+      "percent": 10
+    },
+    {
+      "fromDays": 10,
+      "percent": 20
+    },
+    {
+      "fromDays": 26,
+      "percent": 30
+    }
   ],
-  "earlyBooking": { "daysBefore": 14, "percent": 15 },
+  "earlyBooking": {
+    "daysBefore": 14,
+    "percent": 15
+  },
   "extras": [
-    { "id": "child-seat", "name": "Дитяче крісло", "price": 150, "unit": "day", "maxDays": 5 },
-    { "id": "gps", "name": "GPS-навігатор", "price": 100, "unit": "day" },
-    { "id": "extra-driver", "name": "Додатковий водій", "price": 300, "unit": "once" },
-    { "id": "chauffeur", "name": "Авто з водієм", "price": 1500, "unit": "day" },
-    { "id": "full-protection", "name": "Повне страхування (застава менша на 70%)", "price": 350, "unit": "day", "depositPercent": 30 }
+    {
+      "id": "child-seat",
+      "name": "Дитяче крісло",
+      "price": 150,
+      "unit": "day",
+      "maxDays": 5
+    },
+    {
+      "id": "gps",
+      "name": "GPS-навігатор",
+      "price": 100,
+      "unit": "day"
+    },
+    {
+      "id": "extra-driver",
+      "name": "Додатковий водій",
+      "price": 300,
+      "unit": "once"
+    },
+    {
+      "id": "chauffeur",
+      "name": "Авто з водієм",
+      "price": 1500,
+      "unit": "day"
+    },
+    {
+      "id": "full-protection",
+      "name": "Повне страхування (застава менша на 70%)",
+      "price": 350,
+      "unit": "day",
+      "depositPercent": 30
+    }
   ],
   "promos": [
-    { "code": "FIRST10", "percent": 10, "label": "−10% на першу оренду" },
-    { "code": "BUKOVEL15", "percent": 15, "minDays": 7, "validUntil": "2027-03-31", "label": "−15% на оренду від 7 діб для поїздки в Карпати" }
+    {
+      "code": "FIRST10",
+      "percent": 10,
+      "label": "−10% на першу оренду"
+    },
+    {
+      "code": "BUKOVEL15",
+      "percent": 15,
+      "minDays": 7,
+      "validUntil": "2027-03-31",
+      "label": "−15% на оренду від 7 діб для поїздки в Карпати"
+    }
   ],
   "delivery": {
     "pricePerKm": 42,
     "note": "Відстань рахуємо дорогою від офісу в Івано-Франківську, в один бік",
     "places": [
-      { "id": "ivano-frankivsk", "name": "Івано-Франківськ (місто, вокзал, автовокзал, аеропорт)", "km": 0 },
-      { "id": "tysmenytsia", "name": "Тисмениця", "km": 12 },
-      { "id": "bohorodchany", "name": "Богородчани", "km": 25 },
-      { "id": "halych", "name": "Галич", "km": 27 },
-      { "id": "kalush", "name": "Калуш", "km": 32 },
-      { "id": "nadvirna", "name": "Надвірна", "km": 35 },
-      { "id": "rohatyn", "name": "Рогатин", "km": 50 },
-      { "id": "bolekhiv", "name": "Болехів", "km": 55 },
-      { "id": "dolyna", "name": "Долина", "km": 60 },
-      { "id": "yaremche", "name": "Яремче", "km": 60 },
-      { "id": "kolomyia", "name": "Коломия", "km": 65 },
-      { "id": "vorokhta", "name": "Ворохта", "km": 90 },
-      { "id": "kosiv", "name": "Косів", "km": 95 },
-      { "id": "bukovel", "name": "Буковель", "km": 100 },
-      { "id": "sniatyn", "name": "Снятин", "km": 100 },
-      { "id": "verkhovyna", "name": "Верховина", "km": 120 }
-    ]
+      {
+        "id": "ivano-frankivsk",
+        "name": "Івано-Франківськ (місто, вокзал, автовокзал, аеропорт)",
+        "km": 0,
+        "lat": 48.9226,
+        "lon": 24.7111
+      },
+      {
+        "id": "tysmenytsia",
+        "name": "Тисмениця",
+        "km": 12,
+        "lat": 48.9,
+        "lon": 24.849
+      },
+      {
+        "id": "bohorodchany",
+        "name": "Богородчани",
+        "km": 25,
+        "lat": 48.805,
+        "lon": 24.537
+      },
+      {
+        "id": "halych",
+        "name": "Галич",
+        "km": 27,
+        "lat": 49.125,
+        "lon": 24.73
+      },
+      {
+        "id": "tlumach",
+        "name": "Тлумач",
+        "km": 30,
+        "lat": 48.866,
+        "lon": 25.002
+      },
+      {
+        "id": "kalush",
+        "name": "Калуш",
+        "km": 32,
+        "lat": 49.019,
+        "lon": 24.373
+      },
+      {
+        "id": "nadvirna",
+        "name": "Надвірна",
+        "km": 35,
+        "lat": 48.634,
+        "lon": 24.57
+      },
+      {
+        "id": "solotvyn",
+        "name": "Солотвин",
+        "km": 40,
+        "lat": 48.704,
+        "lon": 24.405
+      },
+      {
+        "id": "burshtyn",
+        "name": "Бурштин",
+        "km": 40,
+        "lat": 49.259,
+        "lon": 24.633
+      },
+      {
+        "id": "deliatyn",
+        "name": "Делятин",
+        "km": 45,
+        "lat": 48.525,
+        "lon": 24.63
+      },
+      {
+        "id": "rohatyn",
+        "name": "Рогатин",
+        "km": 50,
+        "lat": 49.41,
+        "lon": 24.609
+      },
+      {
+        "id": "rozhniativ",
+        "name": "Рожнятів",
+        "km": 50,
+        "lat": 48.937,
+        "lon": 24.162
+      },
+      {
+        "id": "bolekhiv",
+        "name": "Болехів",
+        "km": 55,
+        "lat": 49.067,
+        "lon": 23.866
+      },
+      {
+        "id": "dolyna",
+        "name": "Долина",
+        "km": 60,
+        "lat": 48.972,
+        "lon": 23.976
+      },
+      {
+        "id": "yaremche",
+        "name": "Яремче",
+        "km": 60,
+        "lat": 48.454,
+        "lon": 24.555
+      },
+      {
+        "id": "kolomyia",
+        "name": "Коломия",
+        "km": 65,
+        "lat": 48.531,
+        "lon": 25.037
+      },
+      {
+        "id": "vyhoda",
+        "name": "Вигода",
+        "km": 68,
+        "lat": 48.933,
+        "lon": 23.93
+      },
+      {
+        "id": "mykulychyn",
+        "name": "Микуличин",
+        "km": 70,
+        "lat": 48.395,
+        "lon": 24.6
+      },
+      {
+        "id": "tatariv",
+        "name": "Татарів",
+        "km": 78,
+        "lat": 48.348,
+        "lon": 24.58
+      },
+      {
+        "id": "horodenka",
+        "name": "Городенка",
+        "km": 80,
+        "lat": 48.667,
+        "lon": 25.5
+      },
+      {
+        "id": "zabolotiv",
+        "name": "Заболотів",
+        "km": 85,
+        "lat": 48.47,
+        "lon": 25.29
+      },
+      {
+        "id": "vorokhta",
+        "name": "Ворохта",
+        "km": 90,
+        "lat": 48.284,
+        "lon": 24.567
+      },
+      {
+        "id": "kosiv",
+        "name": "Косів",
+        "km": 95,
+        "lat": 48.315,
+        "lon": 25.095
+      },
+      {
+        "id": "yablunytsia",
+        "name": "Яблуниця",
+        "km": 95,
+        "lat": 48.3,
+        "lon": 24.475
+      },
+      {
+        "id": "bukovel",
+        "name": "Буковель",
+        "km": 100,
+        "lat": 48.36,
+        "lon": 24.41
+      },
+      {
+        "id": "sniatyn",
+        "name": "Снятин",
+        "km": 100,
+        "lat": 48.447,
+        "lon": 25.567
+      },
+      {
+        "id": "kuty",
+        "name": "Кути",
+        "km": 110,
+        "lat": 48.262,
+        "lon": 25.18
+      },
+      {
+        "id": "verkhovyna",
+        "name": "Верховина",
+        "km": 120,
+        "lat": 48.155,
+        "lon": 24.817
+      }
+    ],
+    "office": {
+      "lat": 48.9226,
+      "lon": 24.7111
+    },
+    "roadFactor": 1.3
   }
 }

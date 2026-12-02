@@ -184,15 +184,8 @@ h3 { font-size: 1.15rem; font-weight: 600; }
 /* ----- Подача по області ----- */
 .delivery { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; }
 .delivery h2 { color: var(--panel-text); }
-.route-map { position: relative; padding: 2.25rem 1rem .75rem; border-radius: 20px; background: #f3ece0; color: var(--pine); }
-.route-map svg { width: 100%; height: auto; display: block; }
-.route-dot { fill: #f3ece0; stroke: var(--pine); stroke-width: 2.5; }
-.route-label { font-size: 12px; fill: #1b211d; font-family: var(--font); }
 .route-chip { position: absolute; top: .9rem; left: 50%; transform: translateX(-50%); padding: .3rem .85rem; border-radius: 999px;
   background: var(--pine); color: var(--pine-text); font-size: .85rem; font-weight: 600; white-space: nowrap; }
-.route-pills { margin: 1rem 0 0; }
-.route-pills .pill-option { border-color: rgba(27, 33, 29, .3); color: var(--panel-text); }
-.route-pills .pill-option.is-on { background: var(--pine); border-color: var(--pine); color: var(--pine-text); }
 
 /* ----- Картка офісу ----- */
 .address-title { font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.2; margin-bottom: 1.25rem; }
@@ -308,7 +301,6 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 .card h3 { font-size: 1.05rem; line-height: 1.3; }
 .card .price { margin-bottom: .35rem; }
 .card .price-hour { display: block; margin-top: .15rem; }
-.route-label { font-size: 13px; }
 /* Кнопка «Написати нам» не перекриває останній рядок футера */
 .site-footer { padding-bottom: 5.5rem; }
 
@@ -325,3 +317,38 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 /* Популярні авто: рівна сітка 2 або 4 картки, без «зайвої» в останньому ряду */
 @media (min-width: 640px) { .popular .car-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .popular .car-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Плитки класів: назва веде в каталог класу і робить клікабельною всю плитку, фото авто веде на його сторінку */
+.class-tile { position: relative; }
+.class-tile:focus-within { border-color: var(--cta); }
+.class-link, .class-link:hover { color: inherit; text-decoration: none; }
+.class-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.class-car { position: relative; z-index: 1; display: block; color: inherit; text-decoration: none; border-radius: 14px; }
+.class-car:hover img { transform: translateX(-4px); }
+.class-car img { transition: transform .25s; }
+.class-car-name { display: block; font-size: .85rem; font-weight: 600; color: var(--panel-muted); margin: -.25rem 0 .5rem; }
+.class-car:hover .class-car-name { color: var(--panel-text); text-decoration: underline; }
+.hero-car-link { display: block; }
+.card-img a { display: block; }
+
+/* Мапа подачі по області */
+.dmap-canvas { position: relative; padding: 2.4rem .5rem .5rem; border-radius: 20px; background: #f3ece0; color: var(--pine); }
+.dmap-canvas svg { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; }
+.dmap-mountains { fill: #cbd5c2; opacity: .75; }
+.dmap-river { fill: none; stroke: #7f9c8c; stroke-width: 3; stroke-linecap: square; }
+.dmap-area { font: 600 12px var(--font); fill: #4b5149; letter-spacing: .04em; }
+.dmap-line { stroke: var(--pine); stroke-width: 2; stroke-dasharray: 6 5; }
+.dmap-place circle { fill: #f3ece0; stroke: var(--pine); stroke-width: 2; }
+.dmap-place text { font: 12px var(--font); fill: #1b211d; pointer-events: none; }
+.dmap-place.is-on circle { fill: #c8692f; stroke: #1b211d; }
+.dmap-place.is-on text { font-weight: 700; }
+.dmap-pin { fill: #c8692f; stroke: #1b211d; stroke-width: 1.5; }
+.dmap-office { fill: var(--pine); }
+.dmap-office-label { font: 700 12px var(--font); fill: var(--pine); }
+.dmap-result { margin-top: 1rem; }
+.dmap-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 650; margin: 0 0 .25rem; color: var(--panel-text); }
+.dmap-controls { display: grid; gap: .5rem; margin-top: .75rem; }
+.dmap-controls label { font-size: .9rem; color: var(--panel-muted); }
+.dmap-controls select { width: 100%; }
+.dmap-controls .btn { justify-self: start; margin-top: .25rem; }
+.dmap-controls select { padding: .7rem .9rem; border: 1px solid rgba(27, 33, 29, .35); border-radius: 12px; background: #f6f2ea; color: #1b211d; font: inherit; }

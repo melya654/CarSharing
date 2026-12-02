@@ -60,7 +60,9 @@ export default function CarFinder({ cars }) {
       <div className="finder-result">
         {best ? (
           <>
-            <img src={'/' + best.image} alt={best.alt} width="400" height="225" loading="lazy" />
+            <Link to={`/cars/${best.id}`} tabIndex={-1} aria-hidden="true">
+              <img src={'/' + best.image} alt="" width="400" height="225" loading="lazy" />
+            </Link>
             <p className="finder-title">{best.title}</p>
             <p className="meta">{best.seats} місць · {best.transmission} · {best.fuel}</p>
             <div className="card-actions">

@@ -34,7 +34,7 @@ export default function Contacts() {
           {(!ready && !cars.error && !pricing.error) && <Loader />}
           {cars.error && <ErrorMessage text={cars.error} onRetry={cars.reload} />}
           {pricing.error && <ErrorMessage text={pricing.error} onRetry={pricing.reload} />}
-          {ready && <BookingForm cars={cars.data} pricing={pricing.data} defaultCarId={params.get('car')} />}
+          {ready && <BookingForm cars={cars.data} pricing={pricing.data} defaultCarId={params.get('car')} defaultDelivery={params.get('delivery')} />}
         </div>
       </div>
     </section>
