@@ -7,6 +7,10 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:3000"
+    },
+    {
+      "key": "adminToken",
+      "value": "change-me-to-a-long-random-string"
     }
   ],
   "item": [
@@ -86,6 +90,10 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-Admin-Token",
+            "value": "{{adminToken}}"
           }
         ],
         "url": {
@@ -112,6 +120,10 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-Admin-Token",
+            "value": "{{adminToken}}"
           }
         ],
         "url": {
@@ -138,6 +150,10 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-Admin-Token",
+            "value": "{{adminToken}}"
           }
         ],
         "url": {
@@ -165,6 +181,10 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-Admin-Token",
+            "value": "{{adminToken}}"
           }
         ],
         "url": {
@@ -181,33 +201,61 @@
       }
     },
     {
-      "name": "Заявка OK (201)",
+      "name": "Тарифи (200)",
       "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
+        "method": "GET",
+        "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/contact",
+          "raw": "{{baseUrl}}/api/pricing",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
-            "contact"
+            "pricing"
           ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Андрій\",\n  \"email\": \"andrii@gmail.com\",\n  \"phone\": \"+380501234567\",\n  \"message\": \"Хочу на вихідні\",\n  \"carId\": 1\n}"
         }
       }
     },
     {
-      "name": "Заявка з помилками (400)",
+      "name": "Промокод (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/promos/FIRST10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "promos",
+            "FIRST10"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Зайняті дати авто (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/cars/5/busy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "cars",
+            "5",
+            "busy"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Бронювання OK (201)",
       "request": {
         "method": "POST",
         "header": [
@@ -217,18 +265,162 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/contact",
+          "raw": "{{baseUrl}}/api/bookings",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
-            "contact"
+            "bookings"
           ]
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"А\",\n  \"email\": \"x\",\n  \"phone\": \"050\",\n  \"message\": \"\"\n}"
+          "raw": "{\n  \"name\": \"Андрій\",\n  \"email\": \"andrii@example.com\",\n  \"phone\": \"+380501234567\",\n  \"agree\": true,\n  \"carId\": 5,\n  \"start\": \"2027-01-10T10:00:00Z\",\n  \"end\": \"2027-01-15T10:00:00Z\",\n  \"extras\": [\n    \"delivery-bukovel\"\n  ],\n  \"promo\": \"FIRST10\",\n  \"message\": \"Подача до готелю\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Бронювання з помилками (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"А\",\n  \"email\": \"x\",\n  \"phone\": \"050\",\n  \"carId\": 7,\n  \"start\": \"2027-01-15T10:00:00Z\",\n  \"end\": \"2027-01-10T10:00:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Статус заявки (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/AUT-1001/status?phone=%2B380501234567",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "AUT-1001",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "phone",
+              "value": "+380501234567"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Усі заявки, адмін (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Admin-Token",
+            "value": "{{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Підтвердити заявку, адмін (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Admin-Token",
+            "value": "{{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/AUT-1001",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "AUT-1001"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"confirmed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Без токена (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Відгуки про авто (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reviews?carId=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reviews"
+          ],
+          "query": [
+            {
+              "key": "carId",
+              "value": "5"
+            }
+          ]
         }
       }
     }

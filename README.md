@@ -3,6 +3,22 @@
 Навчальна практика з дисципліни «WEB-технології та WEB-дизайн», ВСП Івано-Франківський фаховий коледж, група 31-КН.
 Варіант 17 «Автосалон / прокат авто»: каталог авто з фільтром за кількома параметрами і порівнянням, сторінка авто, бронювання, власний REST API.
 
+## Можливості
+
+- Каталог з фільтрами (кузов, пальне, КПП, ціна, наявність), пошуком і сортуванням; порівняння до 3 авто
+- **Калькулятор вартості**: дати й час «від–до», автоматичний вибір погодинного чи добового тарифу,
+  знижки за тривалість (4+ / 10+ / 26+ діб), рання бронь, промокоди
+- **Додаткові опції**: подача по місту і в Буковель, дитяче крісло, GPS, водій, повне страхування (менша застава)
+- **Заявки зберігаються** з номером AUT-XXXX і статусами «нова → підтверджена → видано → завершена / скасована»;
+  сервер сам перераховує ціну і не дає забронювати авто на зайняті дати
+- **Статус заявки** за номером і телефоном, «мої заявки» з цього пристрою
+- **Відгуки з рейтингом**: тільки після завершеної оренди, з модерацією
+- **Умови оренди і FAQ** (вік, документи, застава, страховка, пробіг, скасування)
+- Блок довіри, акції, бейджі на картках, кнопка Telegram / Viber
+- **Адмінка** з входом за токеном: заявки зі статистикою, автопарк (додати, редагувати, видалити), модерація відгуків
+- Telegram-сповіщення адміну про нові заявки (необов'язково)
+- PWA, темна і світла тема, доступність (WCAG AA), SEO (JSON-LD Product, AggregateRating, FAQPage)
+
 ## Посилання
 
 - Сайт: https://carsharing-green.vercel.app/
@@ -13,8 +29,8 @@
 ## Стек
 
 - Клієнт: React 19, Vite, React Router, CSS custom properties (токени з Figma), mobile-first
-- Сервер: Node.js, Express 5, cors, dotenv, дані в JSON (fs/promises)
-- Тести: Vitest, React Testing Library
+- Сервер: Node.js 22.12+, Express 5, cors, dotenv, дані в JSON (fs/promises, атомарний запис)
+- Тести: Vitest, React Testing Library (клієнт), node:test (API)
 - PWA: manifest, service worker, офлайн-сторінка
 - Деплой: Vercel (автодеплой з main)
 
@@ -30,8 +46,9 @@
 # 1. API
 cd server
 npm install
-cp .env.example .env
+cp .env.example .env      # задайте ADMIN_TOKEN для адмінки
 npm start                 # http://localhost:3000
+npm test                  # тести API
 
 # 2. Клієнт (в іншому терміналі)
 cd client
@@ -44,20 +61,28 @@ npm test
 npm run build
 ```
 
-Без `VITE_API_URL` клієнт бере дані з `client/public/cars.json`, тому сайт працює і на статичному хостингу.
+Без `VITE_API_URL` клієнт бере дані з `client/public/*.json`, тому сайт працює і на статичному хостингу. У такому демо-режимі ціна рахується, але заявки не зберігаються (сайт про це пише). Щоб заявки зберігались, задеплойте API (`render.yaml`) і вкажіть його адресу у `VITE_API_URL` на Vercel.
+
+Адмінка: `/admin`, вхід за значенням `ADMIN_TOKEN` з `server/.env`.
 
 ## Структура
 
 ```
 client/                 React-застосунок (Vite)
   src/components/       Header, Footer, Button, ThemeToggle, CarCard, CarList, Filters,
-                        CompareBar, Modal, ContactForm, Loader
-  src/pages/            Home, Catalog, CarDetails, Compare, Contacts, Admin, NotFound
-  src/hooks/            useFetch, useCompare
-  src/utils/            filterCars, validation, useTitle
+                        CompareBar, Modal, BookingForm, PriceSummary, Rating,
+                        TrustBlock, Messengers, Loader
+  src/pages/            Home, Catalog, CarDetails, Compare, Contacts, Terms,
+                        BookingStatus, Admin, NotFound
+  src/hooks/            useFetch, useCompare, useReviews
+  src/utils/            filterCars, pricing, validation, useTitle
   src/tests/            тести Vitest
-  public/               cars.json, зображення, manifest, sw.js, robots.txt, sitemap.xml
-server/                 Express API (CRUD /api/cars, /api/contact)
+  public/               cars.json, pricing.json, reviews.json, зображення, manifest, sw.js,
+                        robots.txt, sitemap.xml
+server/                 Express API
+  data/                 cars.json, pricing.json, reviews.json, bookings.json (не в git)
+  lib/pricing.mjs       розрахунок ціни (копія client/src/utils/pricing.js)
+  tests/                тести API
 docs/                   TZ, UX, API, AI, AUDIT, Lighthouse-звіти, Postman
 index.html, script.js   статична версія з практичних (HTML/CSS/JS)
 portfolio-react/        перша React-версія з практичних
@@ -74,10 +99,13 @@ App
 │   ├── Catalog ── Filters, CarList ── CarCard
 │   ├── CarDetails
 │   ├── Compare
-│   ├── Contacts ── ContactForm ── Modal
-│   ├── Admin
+│   ├── Contacts ── BookingForm ── PriceSummary, Modal
+│   ├── Terms
+│   ├── BookingStatus ── StatusCard, ReviewForm
+│   ├── Admin ── Bookings, Cars, Reviews
 │   └── NotFound
 ├── CompareBar
+├── Messengers
 └── Footer
 ```
 

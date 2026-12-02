@@ -1,28 +1,88 @@
 # API (Express)
 
-Запуск: `cd server && npm install && npm start`. Порт і CORS у `.env` (приклад у `.env.example`).
-Дані зберігаються у `server/data/cars.json`.
+Запуск: `cd server && npm install && cp .env.example .env && npm start`. Потрібен Node.js 22.12 або новіший.
+Тести: `npm test` (вбудований `node:test`, працює з копією даних у тимчасовій папці).
 
-| Метод | URL | Тіло запиту | Відповіді |
+## Змінні середовища (`server/.env`)
+
+| Змінна | Призначення |
+|---|---|
+| `PORT` | порт, за замовчуванням 3000 |
+| `CORS_ORIGIN` | адреса клієнта, з якої дозволені запити |
+| `ADMIN_TOKEN` | токен адміністратора; без нього адмінські маршрути повертають 503 |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | необов'язково: сповіщення про нові заявки в Telegram |
+| `DATA_DIR` | необов'язково: інша папка з даними (так працюють тести) |
+
+## Дані (`server/data/`)
+
+| Файл | Що зберігає |
+|---|---|
+| `cars.json` | автопарк: ціна за добу і годину, застава, кількість, бейдж |
+| `pricing.json` | мінімальна оренда, знижки за тривалість, рання бронь, опції, промокоди |
+| `bookings.json` | заявки (створюється автоматично, не потрапляє в git, бо містить персональні дані) |
+| `reviews.json` | відгуки з позначкою модерації |
+
+Запис атомарний (спершу тимчасовий файл, потім перейменування), записи виконуються по черзі, тому два запити одночасно не зіпсують файл.
+
+## Маршрути
+
+🔒 означає, що потрібен заголовок `X-Admin-Token: <ADMIN_TOKEN>` (інакше 401).
+
+| Метод | URL | Тіло / параметри | Відповіді |
 |---|---|---|---|
 | GET | /api/cars | | 200 масив авто |
-| GET | /api/cars/:id | | 200 авто, 404 якщо немає |
-| POST | /api/cars | `{ title, brand, year, pricePerDay, available, ... }` | 201 створене авто, 400 `{ errors }` |
-| PUT | /api/cars/:id | будь-які поля авто | 200 оновлене авто, 400, 404 |
-| DELETE | /api/cars/:id | | 204, 404 |
-| POST | /api/contact | `{ name, email, phone, message, carId? }` | 201 `{ ok: true }`, 400 `{ ok: false, errors }` |
+| GET | /api/cars/:id | | 200 авто, 404 |
+| GET | /api/cars/:id/busy | | 200 `{ available, busy: [{ start, end }] }` без персональних даних |
+| POST 🔒 | /api/cars | `{ title, brand, year, pricePerDay, available, pricePerHour?, deposit?, badge? }` | 201 авто, 400 `{ errors }` |
+| PUT 🔒 | /api/cars/:id | будь-які поля авто | 200, 400, 404 |
+| DELETE 🔒 | /api/cars/:id | | 204, 404 |
+| GET | /api/pricing | | 200 тарифи й опції (без промокодів) |
+| GET | /api/promos/:code | | 200 промокод, 404 немає, 410 прострочений |
+| POST | /api/bookings | `{ name, email, phone, agree, carId, start, end, extras?, promo?, message? }` | 201 `{ ok, id, price }`, 400 `{ ok: false, errors }` |
+| GET | /api/bookings/:id/status | `?phone=+380...` | 200 статус і сума, 404 якщо номер чи телефон не збігаються |
+| GET 🔒 | /api/bookings | | 200 усі заявки, нові згори |
+| PATCH 🔒 | /api/bookings/:id | `{ status }` | 200, 400 недозволений перехід, 404 |
+| GET | /api/reviews | `?carId=` | 200 схвалені відгуки (з токеном і `?all=1`: усі) |
+| POST | /api/reviews | `{ bookingId, phone, rating, text }` | 201, 400 `{ errors }` |
+| PATCH 🔒 | /api/reviews/:id | `{ approved }` | 200, 404 |
+| DELETE 🔒 | /api/reviews/:id | | 204, 404 |
+| GET 🔒 | /api/admin/check | | 200 якщо токен правильний |
 | будь-який | невідома адреса | | 404 `{ error }` |
-| | помилка на сервері | | 500 `{ error }` |
 
-Middleware: `cors`, `express.json()`, логування (метод, адреса, статус, час), 404 для невідомих маршрутів, централізована обробка помилок (некоректний JSON дає 400, решта 500).
+## Бізнес-правила
 
-Серверна валідація заявки: ім'я від 2 символів, email за регуляркою, телефон `+380` і 9 цифр, повідомлення від 5 символів, авто має існувати і бути вільним.
+**Ціна** рахується на сервері тим самим модулем, що й на клієнті (`server/lib/pricing.mjs` = `client/src/utils/pricing.js`, тест перевіряє, що файли однакові). Ціну, яку надіслав клієнт, сервер ігнорує.
 
-Колекція Postman: `docs/AUTOM.postman_collection.json` (змінна `baseUrl`).
+1. Мінімум 2 години. Кількість діб: години / 24, округлення вгору.
+2. До 24 годин сервер порівнює погодинний і добовий тариф і бере дешевший.
+3. Знижка за тривалість (тільки подобово): від 4 діб −10%, від 10 діб −20%, від 26 діб −30%.
+4. Додаткова знижка: промокод або рання бронь (за 14+ днів −15%). Діє одна, більша.
+5. Опції за добу (з обмеженням `maxDays`) або разово. «Повне страхування» зменшує заставу до 30%.
 
-Приклад:
+**Зайнятість.** Заявки зі статусами «нова», «підтверджена», «видано» займають авто. Інтервали `[start, end)` перетинаються, якщо `start1 < end2 && end1 > start2`. Заявку приймаємо, якщо таких перетинів менше, ніж `available` (кількість машин цієї моделі).
+
+**Статуси заявки:**
+
+```
+нова ──► підтверджена ──► авто видано ──► завершена
+  │            │
+  └────────────┴──► скасована
+```
+
+**Відгук** можна залишити тільки за номером завершеної заявки і телефоном, один на оренду. Публічно відгук з'являється після модерації.
+
+**Сповіщення.** Якщо задано `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_ID`, про кожну нову заявку бот пише в чат. Помилка Telegram не ламає бронювання.
+
+## Приклади
 
 ```bash
-curl -X POST http://localhost:3000/api/cars -H "Content-Type: application/json" \
-  -d '{"title":"Renault Megane","brand":"Renault","year":2017,"pricePerDay":950,"available":2}'
+curl -X POST http://localhost:3000/api/bookings -H "Content-Type: application/json" \
+  -d '{"name":"Андрій","email":"a@example.com","phone":"+380501112233","agree":true,
+       "carId":5,"start":"2027-01-10T10:00:00Z","end":"2027-01-15T10:00:00Z",
+       "extras":["delivery-bukovel"],"promo":"FIRST10"}'
+
+curl -X PATCH http://localhost:3000/api/bookings/AUT-1001 -H "Content-Type: application/json" \
+  -H "X-Admin-Token: $ADMIN_TOKEN" -d '{"status":"confirmed"}'
 ```
+
+Колекція Postman: `docs/AUTOM.postman_collection.json` (змінна `baseUrl`).
