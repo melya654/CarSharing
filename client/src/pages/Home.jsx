@@ -163,8 +163,11 @@ export default function Home({ compare }) {
         <section className="section" aria-labelledby="delivery-title">
           <div className="panel panel-sand delivery">
             <div>
-              <h2 id="delivery-title">Подаємо по всій області</h2>
-              <p>По Івано-Франківську, на вокзал і в аеропорт авто привеземо безкоштовно. За межами міста рахуємо кілометри від офісу: {pricing.delivery.pricePerKm} грн за км в один бік. Оберіть місто або клацніть будь-де на схемі, і ціна порахується сама.</p>
+              <h2 id="delivery-title">Подаємо по області і в Європу</h2>
+              <p>По Івано-Франківську, на вокзал і в аеропорт авто привеземо безкоштовно. За межами міста рахуємо кілометри від офісу: {pricing.delivery.pricePerKm} грн за км в один бік. Оберіть місто або клацніть будь-де на мапі, і ціна порахується сама.</p>
+              {pricing.delivery.abroad && (
+                <p>У країни Європи веземо лише дорогами, без поромів і перельотів: {pricing.delivery.abroad.pricePerKm} грн за км і {money(pricing.delivery.abroad.fee)} за оформлення виїзду. Росія і Білорусь недоступні.</p>
+              )}
               <p><Link to="/terms#delivery">Таблиця відстаней і цін</Link></p>
             </div>
             <DeliveryMap delivery={pricing.delivery} />
