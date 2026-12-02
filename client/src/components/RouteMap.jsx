@@ -16,8 +16,8 @@ export default function RouteMap({ delivery }) {
           <path d="M40 95 Q160 10 280 95" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" />
           <circle cx="40" cy="95" r="8" className="route-dot" />
           <circle cx="280" cy="95" r="8" className="route-dot" />
-          <text x="40" y="122" textAnchor="middle" className="route-label">Івано-Франківськ</text>
-          <text x="280" y="122" textAnchor="middle" className="route-label">{place.name}</text>
+          <text x="10" y="122" textAnchor="start" className="route-label">Івано-Франківськ</text>
+          <text x="310" y="122" textAnchor="end" className="route-label">{place.name}</text>
         </svg>
         <span className="route-chip">{place.km} км · {money(cost)}</span>
       </div>

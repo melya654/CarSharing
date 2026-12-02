@@ -17,7 +17,7 @@ export default function CarCard({ car, rating, inCompare, compareFull, onToggleC
         <p className="meta">{car.transmission} · {car.power} к.с. · {car.seats} місць</p>
         <p className="price">
           від {car.pricePerDay.toLocaleString('uk-UA')} грн / доба
-          {car.pricePerHour && <span className="price-hour"> · {car.pricePerHour} грн / год</span>}
+          {car.pricePerHour && <span className="price-hour">або {car.pricePerHour} грн / год</span>}
         </p>
         <p className={car.available > 0 ? 'stock' : 'stock stock-out'}>
           {car.available > 0 ? `Вільно: ${car.available}` : 'Немає в наявності'}
