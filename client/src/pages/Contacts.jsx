@@ -3,6 +3,7 @@ import useFetch from '../hooks/useFetch';
 import useTitle from '../utils/useTitle';
 import { CARS_URL, CARS_FALLBACK, PRICING_URL, PRICING_FALLBACK, DEMO } from '../api';
 import BookingForm from '../components/BookingForm';
+import { useMounted } from '../utils/ssr';
 import { Loader, ErrorMessage } from '../components/Loader';
 
 export default function Contacts() {
@@ -10,7 +11,9 @@ export default function Contacts() {
   const [params] = useSearchParams();
   const cars = useFetch(CARS_URL, CARS_FALLBACK);
   const pricing = useFetch(PRICING_URL, PRICING_FALLBACK);
-  const ready = cars.data && pricing.data;
+  const mounted = useMounted();
+  // форма залежить від поточної дати і параметрів адреси, тому рендеримо її тільки в браузері
+  const ready = mounted && cars.data && pricing.data;
 
   return (
     <section className="section">
@@ -33,7 +36,7 @@ export default function Contacts() {
             width="400" height="220" loading="lazy" />
         </div>
         <div>
-          {(cars.loading || pricing.loading) && <Loader />}
+          {(!ready && !cars.error && !pricing.error) && <Loader />}
           {cars.error && <ErrorMessage text={cars.error} onRetry={cars.reload} />}
           {pricing.error && <ErrorMessage text={pricing.error} onRetry={pricing.reload} />}
           {ready && <BookingForm cars={cars.data} pricing={pricing.data} defaultCarId={params.get('car')} />}

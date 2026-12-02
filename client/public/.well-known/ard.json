@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:carsharing-green.vercel.app:site:autom",
+      "displayName": "AUTOM — прокат і каршерінг авто",
+      "type": "text/markdown",
+      "url": "https://carsharing-green.vercel.app/llms.txt",
+      "description": "Опис сайту прокату авто в Івано-Франківську для AI-агентів: сторінки каталогу, бронювання, умов оренди і статусу заявки.",
+      "capabilities": ["CarRentalCatalog", "PriceCalculator", "Booking"],
+      "tags": ["car-rental", "carsharing", "ivano-frankivsk", "ukraine"],
+      "representativeQueries": [
+        "оренда авто в Івано-Франківську на вихідні",
+        "скільки коштує взяти кросовер на тиждень",
+        "подача авто в Буковель"
+      ],
+      "updatedAt": "2026-12-02T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:carsharing-green.vercel.app:api:autom-api",
+      "displayName": "AUTOM REST API",
+      "type": "application/json",
+      "url": "https://autom-api.onrender.com/api/cars",
+      "description": "Публічний REST API: список авто з цінами і наявністю, тарифи, відгуки, створення заявки на бронювання і перевірка її статусу.",
+      "capabilities": ["CarCatalog", "Pricing", "Booking", "BookingStatus"],
+      "tags": ["rest-api", "json", "car-rental"],
+      "representativeQueries": [
+        "які авто з автоматом є в наявності",
+        "ціна BMW X5 за добу",
+        "перевірити статус заявки на оренду"
+      ],
+      "updatedAt": "2026-12-02T00:00:00Z"
+    }
+  ]
+}
