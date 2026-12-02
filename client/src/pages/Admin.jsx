@@ -168,11 +168,12 @@ function Bookings() {
 
 const emptyCar = {
   title: '', brand: '', year: '', pricePerDay: '', pricePerHour: '', deposit: '', available: '1',
-  fuel: 'Бензин', transmission: 'Механіка', body: 'Седан', badge: '',
+  fuel: 'Бензин', transmission: 'Механіка', body: 'Седан', carClass: 'Комфорт', badge: '',
 };
 const CAR_FIELDS = [
   ['title', 'Модель'], ['brand', 'Марка'], ['year', 'Рік', 'number'], ['pricePerDay', 'Ціна, грн/доба', 'number'],
   ['pricePerHour', 'Ціна, грн/год', 'number'], ['deposit', 'Застава, грн', 'number'], ['available', 'Кількість', 'number'],
+  ['carClass', 'Клас: Економ, Комфорт, Бізнес, Преміум або Мінівен'],
   ['badge', 'Бейдж (необов’язково)'],
 ];
 

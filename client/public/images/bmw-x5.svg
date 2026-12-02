@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-label="BMW X5">
+  <title>BMW X5</title>
+  <defs>
+    <linearGradient id="bcm28e" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#e9e7e2"/>
+      <stop offset="1" stop-color="#807f7c"/>
+    </linearGradient>
+    <linearGradient id="gcm28e" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fb4c8"/><stop offset="1" stop-color="#2b3540"/>
+    </linearGradient>
+    <radialGradient id="rimcm28e"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#6b6b6b"/></radialGradient>
+  </defs>
+  <ellipse cx="300" cy="247" rx="275" ry="9" fill="#000" opacity=".35"/>
+  <path d="M30,210 L30,165 Q36,140 80,132 L165,126 Q195,88 235,74 L430,72 Q470,74 500,110 L540,128 Q568,138 570,165 L570,210 Z" fill="url(#bcm28e)"/>
+  <path d="M180,124 Q205,92 240,82 L310,81 L310,124 Z" fill="url(#gcm28e)" opacity=".92"/><path d="M320,81 L425,80 Q460,83 482,118 L320,122 Z" fill="url(#gcm28e)" opacity=".92"/>
+  
+  <path d="M60,180 L540,178" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <rect x="33" y="166" width="16" height="9" rx="3" fill="#ffd28a"/>
+  <rect x="557" y="166" width="11" height="9" rx="3" fill="#c0262d"/>
+  
+    <circle cx="145" cy="208" r="48" fill="#0b0b0c"/>
+    <circle cx="145" cy="208" r="41" fill="#151515"/>
+    <circle cx="145" cy="208" r="25.419999999999998" fill="url(#rimcm28e)"/>
+    <circle cx="145" cy="208" r="6.5600000000000005" fill="#2a2a2a"/>
+    <circle cx="460" cy="208" r="48" fill="#0b0b0c"/>
+    <circle cx="460" cy="208" r="41" fill="#151515"/>
+    <circle cx="460" cy="208" r="25.419999999999998" fill="url(#rimcm28e)"/>
+    <circle cx="460" cy="208" r="6.5600000000000005" fill="#2a2a2a"/>
+</svg>

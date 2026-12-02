@@ -63,6 +63,8 @@ function requireAdmin(req, res, next) {
 app.get('/api/admin/check', requireAdmin, (req, res) => res.json({ ok: true }));
 
 // ===== Перевірки =====
+const CAR_CLASSES = ['Економ', 'Комфорт', 'Бізнес', 'Преміум', 'Мінівен'];
+
 function validateCar(body = {}, partial = false) {
   const errors = {};
   const need = field => !partial || body[field] !== undefined;
@@ -75,6 +77,8 @@ function validateCar(body = {}, partial = false) {
     errors.pricePerHour = 'Ціна за годину має бути більшою за 0';
   if (need('available') && !(Number.isInteger(Number(body.available)) && Number(body.available) >= 0))
     errors.available = 'Кількість має бути цілим числом від 0';
+  if (body.carClass !== undefined && body.carClass !== '' && !CAR_CLASSES.includes(body.carClass))
+    errors.carClass = `Клас: ${CAR_CLASSES.join(', ')}`;
   return errors;
 }
 

@@ -11,7 +11,7 @@ export default function CarCard({ car, rating, inCompare, compareFull, onToggleC
         {car.badge && <span className="car-badge">{car.badge}</span>}
       </div>
       <div className="card-info">
-        <p className="meta">{car.body} · {car.year} · {car.fuel}</p>
+        <p className="meta">{car.carClass && <span className="car-class">{car.carClass}</span>}{car.body} · {car.year} · {car.fuel}</p>
         <h3><Link to={`/cars/${car.id}`}>{car.title}</Link></h3>
         {rating && <Rating value={rating.avg} count={rating.count} />}
         <p className="meta">{car.transmission} · {car.power} к.с. · {car.seats} місць</p>

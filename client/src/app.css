@@ -170,6 +170,8 @@ main { min-height: 100vh; }
 }
 
 /* ===== Бейджі, рейтинг, ціни ===== */
+.car-class { display: inline-block; margin-right: .4rem; padding: 0 .45rem; border: 1px solid var(--primary-color);
+  border-radius: 1rem; color: var(--primary-color); font-size: .75rem; font-weight: 700; }
 .card-img { position: relative; margin: 0; }
 .car-badge { position: absolute; top: .6rem; left: .6rem; padding: .2rem .6rem; border-radius: 1rem; font-size: .8rem; font-weight: 700;
   background: var(--primary-color); color: #fff; }

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-label="Toyota Land Cruiser Prado">
+  <title>Toyota Land Cruiser Prado</title>
+  <defs>
+    <linearGradient id="bz5m03" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset=".45" stop-color="#2b2b2b"/>
+      <stop offset="1" stop-color="#181818"/>
+    </linearGradient>
+    <linearGradient id="gz5m03" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fb4c8"/><stop offset="1" stop-color="#2b3540"/>
+    </linearGradient>
+    <radialGradient id="rimz5m03"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#6b6b6b"/></radialGradient>
+  </defs>
+  <ellipse cx="300" cy="251" rx="275" ry="9" fill="#000" opacity=".35"/>
+  <path d="M30,212 L30,160 Q34,138 70,132 L170,126 L215,74 L480,70 Q520,72 535,110 L545,130 Q570,138 570,160 L570,212 Z" fill="url(#bz5m03)"/>
+  <path d="M185,124 L222,82 L320,80 L320,124 Z" fill="url(#gz5m03)" opacity=".92"/><path d="M330,80 L470,78 Q505,82 518,118 L330,122 Z" fill="url(#gz5m03)" opacity=".92"/>
+  
+  <path d="M60,182 L540,180" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <rect x="33" y="168" width="16" height="9" rx="3" fill="#ffd28a"/>
+  <rect x="557" y="168" width="11" height="9" rx="3" fill="#c0262d"/>
+  
+    <circle cx="145" cy="210" r="50" fill="#0b0b0c"/>
+    <circle cx="145" cy="210" r="43" fill="#151515"/>
+    <circle cx="145" cy="210" r="26.66" fill="url(#rimz5m03)"/>
+    <circle cx="145" cy="210" r="6.88" fill="#2a2a2a"/>
+    <circle cx="465" cy="210" r="50" fill="#0b0b0c"/>
+    <circle cx="465" cy="210" r="43" fill="#151515"/>
+    <circle cx="465" cy="210" r="26.66" fill="url(#rimz5m03)"/>
+    <circle cx="465" cy="210" r="6.88" fill="#2a2a2a"/>
+</svg>

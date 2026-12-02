@@ -1,6 +1,10 @@
 // Фільтр за кількома параметрами (обов'язкова функція варіанта 17)
+// Класи авто в порядку від дешевшого до дорожчого
+export const CAR_CLASSES = ['Економ', 'Комфорт', 'Бізнес', 'Преміум', 'Мінівен'];
+
 export const emptyFilters = {
   search: '',
+  carClass: '',
   body: '',
   fuel: '',
   transmission: '',
@@ -14,6 +18,7 @@ export function filterCars(cars, f) {
 
   const result = cars.filter(car =>
     (!q || car.title.toLowerCase().includes(q) || car.brand.toLowerCase().includes(q)) &&
+    (!f.carClass || car.carClass === f.carClass) &&
     (!f.body || car.body === f.body) &&
     (!f.fuel || car.fuel === f.fuel) &&
     (!f.transmission || car.transmission === f.transmission) &&

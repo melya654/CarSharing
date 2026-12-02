@@ -1,4 +1,4 @@
-import { uniqueValues } from '../utils/filterCars';
+import { uniqueValues, CAR_CLASSES } from '../utils/filterCars';
 
 export default function Filters({ cars, filters, onChange, onReset }) {
   const set = (name, value) => onChange({ ...filters, [name]: value });
@@ -23,6 +23,13 @@ export default function Filters({ cars, filters, onChange, onReset }) {
           value={filters.search}
           onChange={e => set('search', e.target.value)}
         />
+      </div>
+      <div className="field">
+        <label htmlFor="f-carClass">Клас</label>
+        <select id="f-carClass" value={filters.carClass} onChange={e => set('carClass', e.target.value)}>
+          <option value="">Усі</option>
+          {CAR_CLASSES.filter(c => cars.some(car => car.carClass === c)).map(c => <option key={c} value={c}>{c}</option>)}
+        </select>
       </div>
       {select('body', 'Кузов', 'body')}
       {select('fuel', 'Пальне', 'fuel')}

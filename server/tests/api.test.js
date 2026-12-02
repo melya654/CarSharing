@@ -40,6 +40,20 @@ test('GET /api/cars повертає список авто', async () => {
   assert.ok(json.length >= 8);
 });
 
+test('автопарк: 20 авто, у кожного клас, ціни і застава', async () => {
+  const { json } = await api('/api/cars');
+  assert.equal(json.length, 20);
+  for (const car of json) {
+    assert.ok(['Економ', 'Комфорт', 'Бізнес', 'Преміум', 'Мінівен'].includes(car.carClass), car.title);
+    assert.ok(car.pricePerHour > 0 && car.pricePerHour < car.pricePerDay, car.title);
+    assert.ok(car.deposit > 0, car.title);
+  }
+  const bad = await api('/api/cars', { method: 'POST', admin: true,
+    body: { title: 'Test', brand: 'X', year: 2020, pricePerDay: 900, available: 1, carClass: 'Люкс' } });
+  assert.equal(bad.status, 400);
+  assert.ok(bad.json.errors.carClass);
+});
+
 test('GET /api/pricing не віддає промокоди', async () => {
   const { json } = await api('/api/pricing');
   assert.ok(json.discounts.length);

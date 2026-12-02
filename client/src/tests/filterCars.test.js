@@ -2,6 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { filterCars, emptyFilters, bestValue, uniqueValues } from '../utils/filterCars';
 import cars from '../../public/cars.json';
 
+describe('фільтр за класом', () => {
+  it('лишає тільки авто обраного класу', () => {
+    const premium = filterCars(cars, { ...emptyFilters, carClass: 'Преміум' });
+    expect(premium.length).toBeGreaterThan(0);
+    expect(premium.every(c => c.carClass === 'Преміум')).toBe(true);
+  });
+});
+
 describe('filterCars', () => {
   it('без фільтрів повертає всі авто, дешевші першими', () => {
     const r = filterCars(cars, emptyFilters);

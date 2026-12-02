@@ -32,7 +32,7 @@ export default function CarDetails({ compare }) {
 
   const inCompare = compare.ids.includes(car.id);
   const specs = [
-    ['Марка', car.brand], ['Рік випуску', car.year], ['Кузов', car.body], ['Пальне', car.fuel],
+    ['Марка', car.brand], ['Клас', car.carClass || '—'], ['Рік випуску', car.year], ['Кузов', car.body], ['Пальне', car.fuel],
     ['КПП', car.transmission], ['Потужність', `${car.power} к.с.`], ['Місць', car.seats],
     ['Вільно зараз', car.available],
   ];
@@ -54,7 +54,7 @@ export default function CarDetails({ compare }) {
         <figure className="card-img">
           <img src={'/' + car.image} alt={car.alt} width="640" height="360" />
           {car.badge && <span className="car-badge">{car.badge}</span>}
-          <figcaption className="meta">{car.alt}</figcaption>
+          <figcaption className="meta">{car.alt}{car.illustration && '. Фото авто додамо найближчим часом'}</figcaption>
         </figure>
         <div>
           <h1 className="page-title">{car.title}</h1>

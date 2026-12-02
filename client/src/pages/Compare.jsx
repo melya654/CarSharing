@@ -11,6 +11,7 @@ const rows = [
   ['Рік випуску', 'year', 'max'],
   ['Потужність, к.с.', 'power', 'max'],
   ['Місць', 'seats', 'max'],
+  ['Клас', 'carClass'],
   ['Кузов', 'body'],
   ['Пальне', 'fuel'],
   ['КПП', 'transmission'],
