@@ -9,3 +9,8 @@ services:
     envVars:
       - key: CORS_ORIGIN
         value: https://carsharing-green.vercel.app
+      # Render згенерує випадковий токен адмінки; подивитись його можна в Environment сервісу
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22.12.0"
