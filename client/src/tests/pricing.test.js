@@ -33,12 +33,28 @@ describe('calcPrice', () => {
     expect(price({ end: at(28) }).durationPct).toBe(30);
   });
   it('опції: за добу з обмеженням, разово, і менша застава зі страховкою', () => {
-    const p = price({ end: at(9), extras: ['child-seat', 'delivery-bukovel', 'full-protection'] });
+    const p = price({ end: at(9), extras: ['child-seat', 'full-protection'] });
     const cost = id => p.extras.find(e => e.id === id).cost;
     expect(cost('child-seat')).toBe(150 * 5); // 7 діб, але платимо макс. 5
-    expect(cost('delivery-bukovel')).toBe(1200);
     expect(cost('full-protection')).toBe(350 * 7);
     expect(p.deposit).toBe(2400);
+  });
+  it('подача по місту безкоштовна, за замовчуванням теж місто', () => {
+    expect(price().delivery).toMatchObject({ id: 'ivano-frankivsk', km: 0, cost: 0 });
+    expect(price({ delivery: 'ivano-frankivsk' }).total).toBe(900);
+  });
+  it('подача по області: км від Івано-Франківська × ціна за км', () => {
+    const p = price({ delivery: 'bukovel' });
+    expect(p.delivery).toMatchObject({ km: 100, pricePerKm: 12, cost: 1200 });
+    expect(p.total).toBe(900 + 1200);
+    expect(price({ delivery: 'yaremche' }).delivery.cost).toBe(720);
+  });
+  it('подача не потрапляє під знижки', () => {
+    const p = price({ end: at(6), delivery: 'kalush', promo: { code: 'FIRST10', percent: 10 } });
+    expect(p.total).toBe(3600 - 360 - 324 + 32 * 12);
+  });
+  it('невідоме місце подачі — помилка', () => {
+    expect(price({ delivery: 'lviv' })).toMatchObject({ ok: false });
   });
   it('промокод знижує ціну після знижки за тривалість', () => {
     const p = price({ end: at(6), promo: { code: 'FIRST10', percent: 10 } });

@@ -32,6 +32,16 @@ export default function PriceSummary({ price, car }) {
         {price.bonusOff > 0 && (
           <div className="discount"><dt>{price.bonusLabel} −{price.bonusPct}%</dt><dd>−{money(price.bonusOff)}</dd></div>
         )}
+        {price.delivery && (
+          <div>
+            <dt>
+              Подача: {price.delivery.km
+                ? `${price.delivery.name.split(' (')[0]}, ${price.delivery.km} км × ${price.delivery.pricePerKm} грн`
+                : 'по Івано-Франківську'}
+            </dt>
+            <dd>{price.delivery.cost ? money(price.delivery.cost) : 'безкоштовно'}</dd>
+          </div>
+        )}
         {price.extras.map(e => (
           <div key={e.id}><dt>{e.name}</dt><dd>{e.cost ? money(e.cost) : 'безкоштовно'}</dd></div>
         ))}

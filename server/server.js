@@ -243,7 +243,12 @@ app.post('/api/bookings', (req, res, next) => exclusive(async () => {
       if (!promo) errors.promo = 'Промокод не знайдено';
     }
     const extras = Array.isArray(body.extras) ? body.extras.map(String) : [];
-    const price = car ? calcPrice({ car, start: body.start, end: body.end, extras, promo, pricing }) : null;
+    let delivery = body.delivery ? String(body.delivery) : null;
+    if (delivery && !(pricing.delivery?.places || []).some(p => p.id === delivery)) {
+      errors.delivery = 'Оберіть місце подачі зі списку';
+      delivery = null;
+    }
+    const price = car ? calcPrice({ car, start: body.start, end: body.end, extras, delivery, promo, pricing }) : null;
     if (price && !price.ok) errors.dates = price.error;
     if (price?.promoError) errors.promo = price.promoError;
 
@@ -263,6 +268,7 @@ app.post('/api/bookings', (req, res, next) => exclusive(async () => {
       start: parseDate(body.start).toISOString(),
       end: parseDate(body.end).toISOString(),
       extras,
+      delivery: price.delivery,
       promo: promo?.code || null,
       price,
       name: String(body.name).trim(),
@@ -273,7 +279,7 @@ app.post('/api/bookings', (req, res, next) => exclusive(async () => {
     bookings.push(booking);
     await writeJson('bookings.json', bookings);
 
-    notifyTelegram(`🚗 Нова заявка ${booking.id}\n${car.title}\n${new Date(booking.start).toLocaleString('uk-UA')} — ${new Date(booking.end).toLocaleString('uk-UA')}\n${booking.name}, ${booking.phone}\nСума: ${price.total} грн`);
+    notifyTelegram(`🚗 Нова заявка ${booking.id}\n${car.title}\n${new Date(booking.start).toLocaleString('uk-UA')} — ${new Date(booking.end).toLocaleString('uk-UA')}\nПодача: ${price.delivery.name}${price.delivery.km ? ` (${price.delivery.km} км)` : ''}\n${booking.name}, ${booking.phone}\nСума: ${price.total} грн`);
     res.status(201).json({ ok: true, id: booking.id, price });
   } catch (err) { next(err); }
 }));
@@ -289,6 +295,7 @@ app.get('/api/bookings/:id/status', async (req, res, next) => {
     res.json({
       id: b.id, status: b.status, statusText: STATUSES[b.status], carId: b.carId, carTitle: b.carTitle,
       start: b.start, end: b.end, total: b.price.total, deposit: b.price.deposit,
+      delivery: b.delivery?.name || null,
     });
   } catch (err) { next(err); }
 });

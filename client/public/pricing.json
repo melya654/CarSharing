@@ -7,8 +7,6 @@
   ],
   "earlyBooking": { "daysBefore": 14, "percent": 15 },
   "extras": [
-    { "id": "delivery-city", "name": "Подача по Івано-Франківську", "price": 0, "unit": "once" },
-    { "id": "delivery-bukovel", "name": "Подача в Буковель / Яремче", "price": 1200, "unit": "once" },
     { "id": "child-seat", "name": "Дитяче крісло", "price": 150, "unit": "day", "maxDays": 5 },
     { "id": "gps", "name": "GPS-навігатор", "price": 100, "unit": "day" },
     { "id": "extra-driver", "name": "Додатковий водій", "price": 300, "unit": "once" },
@@ -18,5 +16,27 @@
   "promos": [
     { "code": "FIRST10", "percent": 10, "label": "−10% на першу оренду" },
     { "code": "BUKOVEL15", "percent": 15, "minDays": 7, "validUntil": "2027-03-31", "label": "−15% на оренду від 7 діб для поїздки в Карпати" }
-  ]
+  ],
+  "delivery": {
+    "pricePerKm": 12,
+    "note": "Відстань рахуємо дорогою від офісу в Івано-Франківську, в один бік",
+    "places": [
+      { "id": "ivano-frankivsk", "name": "Івано-Франківськ (місто, вокзал, автовокзал, аеропорт)", "km": 0 },
+      { "id": "tysmenytsia", "name": "Тисмениця", "km": 12 },
+      { "id": "bohorodchany", "name": "Богородчани", "km": 25 },
+      { "id": "halych", "name": "Галич", "km": 27 },
+      { "id": "kalush", "name": "Калуш", "km": 32 },
+      { "id": "nadvirna", "name": "Надвірна", "km": 35 },
+      { "id": "rohatyn", "name": "Рогатин", "km": 50 },
+      { "id": "bolekhiv", "name": "Болехів", "km": 55 },
+      { "id": "dolyna", "name": "Долина", "km": 60 },
+      { "id": "yaremche", "name": "Яремче", "km": 60 },
+      { "id": "kolomyia", "name": "Коломия", "km": 65 },
+      { "id": "vorokhta", "name": "Ворохта", "km": 90 },
+      { "id": "kosiv", "name": "Косів", "km": 95 },
+      { "id": "bukovel", "name": "Буковель", "km": 100 },
+      { "id": "sniatyn", "name": "Снятин", "km": 100 },
+      { "id": "verkhovyna", "name": "Верховина", "km": 120 }
+    ]
+  }
 }

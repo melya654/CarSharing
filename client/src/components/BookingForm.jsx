@@ -17,7 +17,7 @@ function defaultDates() {
 }
 
 const initial = () => ({
-  name: '', email: '', phone: '+380', carId: '', ...defaultDates(), extras: [], message: '', agree: false,
+  name: '', email: '', phone: '+380', carId: '', ...defaultDates(), delivery: 'ivano-frankivsk', extras: [], message: '', agree: false,
 });
 
 export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
@@ -38,8 +38,8 @@ export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
   // Ціну рахуємо при кожній зміні форми (на сервері її перераховують ще раз)
   const price = useMemo(() => {
     if (!car || !pricing || !values.start || !values.end) return null;
-    return calcPrice({ car, start: values.start, end: values.end, extras: values.extras, promo, pricing });
-  }, [car, pricing, values.start, values.end, values.extras, promo]);
+    return calcPrice({ car, start: values.start, end: values.end, extras: values.extras, delivery: values.delivery, promo, pricing });
+  }, [car, pricing, values.start, values.end, values.extras, values.delivery, promo]);
 
   // Зайняті дати обраного авто
   useEffect(() => {
@@ -164,6 +164,25 @@ export default function BookingForm({ cars = [], pricing, defaultCarId = '' }) {
           )}
           {noFreeCar && <p className="field-error" role="alert">На ці дати всі {car.title} зайняті. Оберіть інші дати.</p>}
           {serverErrors.dates && <p className="field-error" role="alert">{serverErrors.dates}</p>}
+
+          {pricing?.delivery && (
+            <div className="field">
+              <label htmlFor="delivery">Місце подачі</label>
+              <select id="delivery" name="delivery" value={values.delivery} onChange={handleChange}
+                aria-describedby="delivery-hint" aria-invalid={!!serverErrors.delivery}>
+                {pricing.delivery.places.map(p => (
+                  <option key={p.id} value={p.id}>
+                    {p.km === 0 ? `${p.name}: безкоштовно` : `${p.name}: ${p.km} км, ${money(p.km * pricing.delivery.pricePerKm)}`}
+                  </option>
+                ))}
+              </select>
+              <p id="delivery-hint" className="meta">
+                По Івано-Франківську безкоштовно. По області {pricing.delivery.pricePerKm} грн за км від Івано-Франківська.
+                Точну адресу напишіть у коментарі.
+              </p>
+              {serverErrors.delivery && <p className="field-error" role="alert">{serverErrors.delivery}</p>}
+            </div>
+          )}
         </fieldset>
 
         {pricing?.extras?.length > 0 && (

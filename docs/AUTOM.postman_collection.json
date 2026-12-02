@@ -276,7 +276,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Андрій\",\n  \"email\": \"andrii@example.com\",\n  \"phone\": \"+380501234567\",\n  \"agree\": true,\n  \"carId\": 5,\n  \"start\": \"2027-01-10T10:00:00Z\",\n  \"end\": \"2027-01-15T10:00:00Z\",\n  \"extras\": [\n    \"delivery-bukovel\"\n  ],\n  \"promo\": \"FIRST10\",\n  \"message\": \"Подача до готелю\"\n}"
+          "raw": "{\n  \"name\": \"Андрій\",\n  \"email\": \"andrii@example.com\",\n  \"phone\": \"+380501234567\",\n  \"agree\": true,\n  \"carId\": 5,\n  \"start\": \"2027-01-10T10:00:00Z\",\n  \"end\": \"2027-01-15T10:00:00Z\",\n  \"promo\": \"FIRST10\",\n  \"message\": \"Подача до готелю\",\n  \"delivery\": \"bukovel\"\n}"
         }
       }
     },

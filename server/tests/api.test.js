@@ -70,6 +70,21 @@ test('бронювання: сервер сам рахує ціну і збер�
   assert.equal(list.json[0].status, 'new');
 });
 
+test('бронювання: подача по області за кілометри', async () => {
+  const { status, json } = await api('/api/bookings', {
+    method: 'POST', body: { ...customer, carId: 8, start: day(5), end: day(6), delivery: 'bukovel' },
+  });
+  assert.equal(status, 201);
+  // 1 доба × 1250 + Буковель 100 км × 12 грн
+  assert.equal(json.price.total, 1250 + 1200);
+  const saved = (await api('/api/bookings', { admin: true })).json.find(b => b.id === json.id);
+  assert.equal(saved.delivery.km, 100);
+
+  const bad = await api('/api/bookings', { method: 'POST', body: { ...customer, carId: 8, start: day(7), end: day(8), delivery: 'lviv' } });
+  assert.equal(bad.status, 400);
+  assert.ok(bad.json.errors.delivery);
+});
+
 test('бронювання: перетин дат з іншою заявкою відхиляється', async () => {
   // Mercedes (id 2) є в одному екземплярі
   const first = await api('/api/bookings', { method: 'POST', body: { ...customer, carId: 2, start: day(20), end: day(23) } });

@@ -18,7 +18,7 @@
 | Файл | Що зберігає |
 |---|---|
 | `cars.json` | автопарк: ціна за добу і годину, застава, кількість, бейдж |
-| `pricing.json` | мінімальна оренда, знижки за тривалість, рання бронь, опції, промокоди |
+| `pricing.json` | мінімальна оренда, знижки за тривалість, рання бронь, опції, промокоди, подача (ціна за км і населені пункти з відстанями) |
 | `bookings.json` | заявки (створюється автоматично, не потрапляє в git, бо містить персональні дані) |
 | `reviews.json` | відгуки з позначкою модерації |
 
@@ -38,7 +38,7 @@
 | DELETE 🔒 | /api/cars/:id | | 204, 404 |
 | GET | /api/pricing | | 200 тарифи й опції (без промокодів) |
 | GET | /api/promos/:code | | 200 промокод, 404 немає, 410 прострочений |
-| POST | /api/bookings | `{ name, email, phone, agree, carId, start, end, extras?, promo?, message? }` | 201 `{ ok, id, price }`, 400 `{ ok: false, errors }` |
+| POST | /api/bookings | `{ name, email, phone, agree, carId, start, end, delivery?, extras?, promo?, message? }` | 201 `{ ok, id, price }`, 400 `{ ok: false, errors }` |
 | GET | /api/bookings/:id/status | `?phone=+380...` | 200 статус і сума, 404 якщо номер чи телефон не збігаються |
 | GET 🔒 | /api/bookings | | 200 усі заявки, нові згори |
 | PATCH 🔒 | /api/bookings/:id | `{ status }` | 200, 400 недозволений перехід, 404 |
@@ -58,6 +58,7 @@
 3. Знижка за тривалість (тільки подобово): від 4 діб −10%, від 10 діб −20%, від 26 діб −30%.
 4. Додаткова знижка: промокод або рання бронь (за 14+ днів −15%). Діє одна, більша.
 5. Опції за добу (з обмеженням `maxDays`) або разово. «Повне страхування» зменшує заставу до 30%.
+6. Подача (`delivery`, id населеного пункту з `pricing.delivery.places`): по Івано-Франківську 0 грн, по області `km × pricePerKm` (12 грн/км, відстань дорогою від Івано-Франківська в один бік). Без `delivery` подача по місту. Невідомий id: 400 `errors.delivery`. Знижки на подачу не діють.
 
 **Зайнятість.** Заявки зі статусами «нова», «підтверджена», «видано» займають авто. Інтервали `[start, end)` перетинаються, якщо `start1 < end2 && end1 > start2`. Заявку приймаємо, якщо таких перетинів менше, ніж `available` (кількість машин цієї моделі).
 
@@ -79,7 +80,7 @@
 curl -X POST http://localhost:3000/api/bookings -H "Content-Type: application/json" \
   -d '{"name":"Андрій","email":"a@example.com","phone":"+380501112233","agree":true,
        "carId":5,"start":"2027-01-10T10:00:00Z","end":"2027-01-15T10:00:00Z",
-       "extras":["delivery-bukovel"],"promo":"FIRST10"}'
+       "delivery":"bukovel","promo":"FIRST10"}'
 
 curl -X PATCH http://localhost:3000/api/bookings/AUT-1001 -H "Content-Type: application/json" \
   -H "X-Admin-Token: $ADMIN_TOKEN" -d '{"status":"confirmed"}'

@@ -29,15 +29,26 @@ export function overlaps(aStart, aEnd, bStart, bEnd) {
   return new Date(aStart) < new Date(bEnd) && new Date(aEnd) > new Date(bStart);
 }
 
+// Подача авто: по місту безкоштовно, по області відстань від Івано-Франківська × ціна за км
+export function deliveryCost(placeId, delivery) {
+  const places = delivery?.places || [];
+  const place = placeId ? places.find(p => p.id === placeId) : places.find(p => p.km === 0);
+  if (!place) return null;
+  return { id: place.id, name: place.name, km: place.km, pricePerKm: delivery.pricePerKm, cost: place.km * delivery.pricePerKm };
+}
+
 /**
  * car: { pricePerDay, pricePerHour, deposit }
- * pricing: { minHours, discounts, extras, earlyBooking }
+ * pricing: { minHours, discounts, extras, earlyBooking, delivery }
+ * delivery: id місця подачі з pricing.delivery.places (без нього: місто, безкоштовно)
  * Повертає { ok: false, error } або розкладку ціни.
  */
-export function calcPrice({ car, start, end, extras = [], promo = null, pricing, now = new Date() }) {
+export function calcPrice({ car, start, end, extras = [], delivery = null, promo = null, pricing, now = new Date() }) {
   const from = parseDate(start);
   const to = parseDate(end);
   if (!car) return { ok: false, error: 'Оберіть авто' };
+  const place = pricing.delivery ? deliveryCost(delivery, pricing.delivery) : null;
+  if (pricing.delivery && !place) return { ok: false, error: 'Оберіть місце подачі зі списку' };
   if (!from || !to) return { ok: false, error: 'Вкажіть дату і час початку та кінця оренди' };
   if (from < now - 5 * 60000) return { ok: false, error: 'Початок оренди не може бути в минулому' };
   if (to <= from) return { ok: false, error: 'Кінець оренди має бути пізніше за початок' };
@@ -100,7 +111,8 @@ export function calcPrice({ car, start, end, extras = [], promo = null, pricing,
     promoError,
     extras: extraLines,
     extrasTotal,
-    total: base - durationOff - bonusOff + extrasTotal,
+    delivery: place,
+    total: base - durationOff - bonusOff + extrasTotal + (place?.cost || 0),
     deposit: Math.round((car.deposit || 0) * depositPercent / 100),
   };
 }
