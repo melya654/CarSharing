@@ -332,19 +332,7 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 .card-img a { display: block; }
 
 /* Мапа подачі по області */
-.dmap-canvas { position: relative; padding: 2.4rem .5rem .5rem; border-radius: 20px; background: #f3ece0; color: var(--pine); }
-.dmap-canvas svg { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; }
-.dmap-mountains { fill: #cbd5c2; opacity: .75; }
-.dmap-river { fill: none; stroke: #7f9c8c; stroke-width: 3; stroke-linecap: square; }
-.dmap-area { font: 600 12px var(--font); fill: #4b5149; letter-spacing: .04em; }
-.dmap-line { stroke: var(--pine); stroke-width: 2; stroke-dasharray: 6 5; }
-.dmap-place circle { fill: #f3ece0; stroke: var(--pine); stroke-width: 2; }
-.dmap-place text { font: 12px var(--font); fill: #1b211d; pointer-events: none; }
-.dmap-place.is-on circle { fill: #c8692f; stroke: #1b211d; }
-.dmap-place.is-on text { font-weight: 700; }
-.dmap-pin { fill: #c8692f; stroke: #1b211d; stroke-width: 1.5; }
-.dmap-office { fill: var(--pine); }
-.dmap-office-label { font: 700 12px var(--font); fill: var(--pine); }
+.dmap-canvas { position: relative; padding: 0; overflow: hidden; border-radius: 20px; background: #f3ece0; color: var(--pine); }
 .dmap-result { margin-top: 1rem; }
 .dmap-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 650; margin: 0 0 .25rem; color: var(--panel-text); }
 .dmap-controls { display: grid; gap: .5rem; margin-top: .75rem; }
@@ -352,3 +340,9 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 .dmap-controls select { width: 100%; }
 .dmap-controls .btn { justify-self: start; margin-top: .25rem; }
 .dmap-controls select { padding: .7rem .9rem; border: 1px solid rgba(27, 33, 29, .35); border-radius: 12px; background: #f6f2ea; color: #1b211d; font: inherit; }
+.dmap-leaflet { height: 340px; background: #e3d6bf; z-index: 0; }
+@media (min-width: 900px) { .dmap-leaflet { height: 420px; } }
+.dmap-canvas .route-chip { z-index: 500; pointer-events: none; }
+.dmap-office-icon { background: var(--pine); border: 2px solid #f3ece0; }
+.dmap-leaflet .leaflet-container, .dmap-leaflet.leaflet-container { font: 13px var(--font); cursor: crosshair; }
+.dmap-leaflet .leaflet-control-attribution { font-size: 11px; }
