@@ -31,6 +31,7 @@ const api = (url, { method = 'GET', body, admin } = {}) => fetch(base + url, {
 
 // Дати відносно сьогодні, щоб тести не застарівали
 const day = n => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(10, 0, 0, 0); return d.toISOString(); };
+const KM = require('../data/pricing.json').delivery.pricePerKm;
 const customer = { name: 'Андрій', email: 'test@example.com', phone: '+380501112233', agree: true };
 
 test('GET /api/cars повертає список авто', async () => {
@@ -75,8 +76,8 @@ test('бронювання: подача по області за кіломет
     method: 'POST', body: { ...customer, carId: 8, start: day(5), end: day(6), delivery: 'bukovel' },
   });
   assert.equal(status, 201);
-  // 1 доба × 1250 + Буковель 100 км × 12 грн
-  assert.equal(json.price.total, 1250 + 1200);
+  // 1 доба × 1250 + Буковель 100 км × ціна за км
+  assert.equal(json.price.total, 1250 + 100 * KM);
   const saved = (await api('/api/bookings', { admin: true })).json.find(b => b.id === json.id);
   assert.equal(saved.delivery.km, 100);
 

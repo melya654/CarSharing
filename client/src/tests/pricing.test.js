@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { calcPrice, durationDiscount, overlaps, checkPromo } from '../utils/pricing';
 import pricing from '../../public/pricing.json';
 
+const KM = pricing.delivery.pricePerKm;
+
 const car = { pricePerDay: 900, pricePerHour: 150, deposit: 8000 };
 const now = new Date('2030-01-01T09:00:00');
 const at = (day, hour = 10) => new Date(2030, 0, day, hour);
@@ -45,13 +47,13 @@ describe('calcPrice', () => {
   });
   it('подача по області: км від Івано-Франківська × ціна за км', () => {
     const p = price({ delivery: 'bukovel' });
-    expect(p.delivery).toMatchObject({ km: 100, pricePerKm: 12, cost: 1200 });
-    expect(p.total).toBe(900 + 1200);
-    expect(price({ delivery: 'yaremche' }).delivery.cost).toBe(720);
+    expect(p.delivery).toMatchObject({ km: 100, pricePerKm: KM, cost: 100 * KM });
+    expect(p.total).toBe(900 + 100 * KM);
+    expect(price({ delivery: 'yaremche' }).delivery.cost).toBe(60 * KM);
   });
   it('подача не потрапляє під знижки', () => {
     const p = price({ end: at(6), delivery: 'kalush', promo: { code: 'FIRST10', percent: 10 } });
-    expect(p.total).toBe(3600 - 360 - 324 + 32 * 12);
+    expect(p.total).toBe(3600 - 360 - 324 + 32 * KM);
   });
   it('невідоме місце подачі — помилка', () => {
     expect(price({ delivery: 'lviv' })).toMatchObject({ ok: false });
