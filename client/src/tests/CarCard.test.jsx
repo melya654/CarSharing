@@ -19,7 +19,7 @@ describe('CarCard', () => {
   it('показує назву, ціну та посилання на деталі', () => {
     setup();
     expect(screen.getByRole('heading', { name: 'Skoda Octavia' })).toBeInTheDocument();
-    expect(screen.getByText(/900 грн/)).toBeInTheDocument();
+    expect(screen.getByText(/1\s650 грн/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Детальніше' })).toHaveAttribute('href', '/cars/1');
   });
   it('клік на «Порівняти» викликає onToggleCompare з id', async () => {
