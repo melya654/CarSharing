@@ -26,7 +26,8 @@ export default function Home({ compare }) {
             <Link className="btn btn-primary" to="/cars">Обрати авто</Link>
             <Link className="btn btn-outline" to="/contacts">Розрахувати вартість</Link>
           </div>
-          {reviews.length > 0 && <Rating value={avg} count={reviews.length} />}
+          {/* місце під рейтинг резервуємо одразу, щоб сторінка не стрибала (CLS) */}
+          <div className="hero-rating">{reviews.length > 0 && <Rating value={avg} count={reviews.length} />}</div>
         </div>
         <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7 — флагман автопарку AUTOM"
           width="640" height="360" fetchPriority="high" />

@@ -260,3 +260,7 @@ main { min-height: 100vh; }
   .trust-grid { grid-template-columns: repeat(4, 1fr); }
 }
 .photo-credit { font-size: .8rem; }
+
+/* Lighthouse: посилання в тексті мають відрізнятися не лише кольором */
+p a, li a, dd a, label a, figcaption a, .breadcrumbs a { text-decoration: underline; text-underline-offset: 2px; }
+.hero-rating { min-height: 1.75rem; margin-top: .75rem; }
