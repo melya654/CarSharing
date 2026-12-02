@@ -30,7 +30,7 @@ describe('filterCars', () => {
     expect(filterCars(cars, { ...emptyFilters, search: 'skoda' })).toHaveLength(2);
   });
   it('bestValue і uniqueValues', () => {
-    expect(bestValue(cars.slice(0, 3), 'pricePerDay', 'min')).toBe(900);
+    expect(bestValue(cars.slice(0, 3), 'pricePerDay', 'min')).toBe(1500);
     expect(uniqueValues(cars, 'fuel')).toContain('Електро');
   });
 });

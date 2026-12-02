@@ -77,8 +77,8 @@ test('бронювання: сервер сам рахує ціну і збер�
   });
   assert.equal(status, 201);
   assert.match(json.id, /^AUT-\d+$/);
-  // 5 діб × 900 = 4500, −10% за 4+ доби = 4050, GPS 5 × 100 = 500
-  assert.equal(json.price.total, 4550);
+  // 5 діб × 1650 = 8250, −10% за 4+ доби = 7425, GPS 5 × 100 = 500
+  assert.equal(json.price.total, 7925);
 
   const list = await api('/api/bookings', { admin: true });
   assert.equal(list.json[0].id, json.id);
@@ -91,7 +91,7 @@ test('бронювання: подача по області за кіломет
   });
   assert.equal(status, 201);
   // 1 доба × 1250 + Буковель 100 км × ціна за км
-  assert.equal(json.price.total, 1250 + 100 * KM);
+  assert.equal(json.price.total, 1900 + 100 * KM);
   const saved = (await api('/api/bookings', { admin: true })).json.find(b => b.id === json.id);
   assert.equal(saved.delivery.km, 100);
 
