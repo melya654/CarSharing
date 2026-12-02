@@ -329,6 +329,11 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 .class-car-name { display: block; font-size: .85rem; font-weight: 600; color: var(--panel-muted); margin: -.25rem 0 .5rem; }
 .class-car:hover .class-car-name { color: var(--panel-text); text-decoration: underline; }
 .hero-car-link { display: block; }
+/* клік по всій зеленій панелі, не лише по фото, відкриває сторінку авто */
+.hero-car-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.hero-visual:has(.hero-car-link:hover) .hero-img { transform: translateX(-6px); }
+.hero-img { transition: transform .3s; }
+.hero-visual:has(.hero-car-link:focus-visible) { outline: 3px solid var(--cta); outline-offset: 3px; }
 .card-img a { display: block; }
 
 /* Мапа подачі по області */
