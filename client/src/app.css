@@ -259,3 +259,4 @@ main { min-height: 100vh; }
 @media (min-width: 1280px) {
   .trust-grid { grid-template-columns: repeat(4, 1fr); }
 }
+.photo-credit { font-size: .8rem; }

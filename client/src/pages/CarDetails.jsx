@@ -54,7 +54,15 @@ export default function CarDetails({ compare }) {
         <figure className="card-img">
           <img src={'/' + car.image} alt={car.alt} width="640" height="360" />
           {car.badge && <span className="car-badge">{car.badge}</span>}
-          <figcaption className="meta">{car.alt}{car.illustration && '. Фото авто додамо найближчим часом'}</figcaption>
+          <figcaption className="meta">
+            {car.alt}
+            {car.photo && (
+              <span className="photo-credit">
+                {' '}· Фото: {car.photo.author}, {car.photo.license},{' '}
+                <a href={car.photo.source} target="_blank" rel="noreferrer">Wikimedia Commons</a> (фон прибрано)
+              </span>
+            )}
+          </figcaption>
         </figure>
         <div>
           <h1 className="page-title">{car.title}</h1>
