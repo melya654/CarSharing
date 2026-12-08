@@ -36,8 +36,8 @@ export default function Compare({ compare }) {
       )}
       {cars.length >= 2 && (
         <>
-          <div className="table-wrap" tabIndex="0" role="region" aria-label="Таблиця порівняння">
-            <table className="compare-table">
+          <div className="table-wrap compare-wrap" tabIndex="0" role="region" aria-label="Таблиця порівняння">
+            <table className="compare-table" style={{ '--cars': cars.length }}>
               <thead>
                 <tr>
                   <th scope="col">Параметр</th>
@@ -68,7 +68,7 @@ export default function Compare({ compare }) {
               </tbody>
             </table>
           </div>
-          <p className="meta">Зеленим виділено найкраще значення в рядку.</p>
+          <p className="meta">Виділено найкраще значення в рядку.</p>
           <button type="button" className="btn btn-ghost" onClick={compare.clear}>Очистити порівняння</button>
         </>
       )}
