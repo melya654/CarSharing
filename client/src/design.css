@@ -316,10 +316,11 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 .site-footer { padding-bottom: 5.5rem; }
 
 /* Телефон: плитки класів і популярні авто гортаються вбік, а не стоять стовпчиком */
+/* position: relative, щоб прихований текст (.sr-only) карток не виходив за стрічку і не розширював сторінку */
 @media (max-width: 639px) {
   .class-grid, .popular .car-grid {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    position: relative; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     padding-bottom: .75rem; scrollbar-width: thin;
   }
   .class-grid > *, .popular .car-grid > * { scroll-snap-align: start; }
