@@ -355,3 +355,4 @@ p a.btn, li a.btn, dd a.btn { text-decoration: none; }
 .dmap-views .pill-option { border-color: rgba(27, 33, 29, .3); color: var(--panel-text); }
 .dmap-views .pill-option.is-on { background: var(--pine); border-color: var(--pine); color: var(--pine-text); }
 .dmap-error { color: #8f2f18 !important; }
+.compare-count { display: inline-block; }

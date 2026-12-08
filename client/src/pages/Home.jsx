@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { loadAnime, reducedMotion } from '../utils/motion';
 import useFetch from '../hooks/useFetch';
 import useReviews from '../hooks/useReviews';
 import useTitle from '../utils/useTitle';
@@ -31,6 +33,47 @@ export default function Home({ compare }) {
   const cheapest = cars.length ? Math.min(...cars.map(c => c.pricePerDay)) : null;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const heroCar = cars.find(c => c.image?.includes('audi-rs7'));
+  const navigate = useNavigate();
+  const fleet = useRef(null);
+
+  // Клік по Audi: авто трохи здає назад і від'їжджає вліво, потім відкривається його сторінка
+  function driveOff(e) {
+    if (reducedMotion() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const to = e.currentTarget.getAttribute('href');
+    const img = e.currentTarget.querySelector('img');
+    loadAnime()
+      .then(({ animate }) => animate(img, {
+        translateX: [0, 14, -560], opacity: [1, 1, 0], duration: 520, ease: 'inQuad', onComplete: () => navigate(to),
+      }))
+      .catch(() => navigate(to));
+  }
+
+  // Плитки автопарку з'являються одна за одною, коли блок уперше доходить до екрана, а «19» рахується від нуля.
+  // Якщо блок уже на екрані при завантаженні, нічого не робимо: не ховаємо те, що людина вже бачить.
+  useEffect(() => {
+    const grid = fleet.current;
+    if (!grid || !grid.children.length || reducedMotion() || typeof IntersectionObserver === 'undefined') return;
+    if (grid.getBoundingClientRect().top < window.innerHeight) return;
+    const tiles = [...grid.children];
+    const show = () => tiles.forEach(t => { t.style.opacity = ''; t.style.transform = ''; });
+    tiles.forEach(t => { t.style.opacity = '0'; });
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      loadAnime().then(({ animate, stagger }) => {
+        animate(tiles, { opacity: [0, 1], translateY: [32, 0], duration: 650, delay: stagger(70), ease: 'outCubic', onComplete: show });
+        const num = grid.querySelector('.class-count');
+        if (num) {
+          const total = Number(num.textContent);
+          const obj = { n: 0 };
+          animate(obj, { n: total, duration: 900, delay: 250, ease: 'outCubic', onUpdate: () => { num.textContent = Math.round(obj.n); } });
+        }
+      }).catch(show);
+    }, { threshold: 0.15 });
+    io.observe(grid);
+    return () => { io.disconnect(); show(); };
+  }, [cars.length]);
   const carTitle = id => cars.find(c => c.id === id)?.title;
 
   // Плитка на кожен клас: скільки авто, ціна від і найяскравіше авто класу для фото
@@ -56,7 +99,7 @@ export default function Home({ compare }) {
           <div className="hero-rating">{reviews.length > 0 && <Rating value={avg} count={reviews.length} />}</div>
         </div>
         <div className="panel panel-pine hero-visual">
-          <Link className="hero-car-link" to={heroCar ? `/cars/${heroCar.id}` : '/cars'}>
+          <Link className="hero-car-link" to={heroCar ? `/cars/${heroCar.id}` : '/cars'} onClick={driveOff}>
             <img className="hero-img" src="/images/audi-rs7.webp" alt="Audi RS7, флагман автопарку AUTOM"
               width="640" height="360" fetchPriority="high" />
           </Link>
@@ -78,7 +121,7 @@ export default function Home({ compare }) {
         </div>
         {loading && <Loader />}
         {error && <ErrorMessage text={error} onRetry={reload} />}
-        <div className="class-grid">
+        <div className="class-grid" ref={fleet}>
           {classes.map((c, i) => (
             <article key={c.name} className={'class-tile ' + (i % 2 ? 'panel-sage' : 'panel-sand')}>
               {/* назва веде в каталог класу (клікабельна вся плитка), фото веде на сторінку цього авто */}
