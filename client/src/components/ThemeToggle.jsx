@@ -21,11 +21,12 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="btn btn-ghost"
+      className="btn btn-ghost theme-toggle"
       title="Перемкнути тему"
       onClick={() => setTheme(next)}
     >
-      <span aria-hidden="true">◐ </span>{next === 'light' ? 'Світла' : 'Темна'}<span className="hide-tablet"> тема</span>
+      <span className="theme-icon" aria-hidden="true">◐</span>
+      <span className="theme-label">{next === 'light' ? 'Світла' : 'Темна'}<span className="hide-tablet"> тема</span></span>
     </button>
   );
 }

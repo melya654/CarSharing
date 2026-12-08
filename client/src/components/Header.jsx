@@ -39,6 +39,8 @@ export default function Header({ compareCount }) {
             Порівняння{compareCount > 0 && <span className="badge">{compareCount}</span>}
           </NavLink>
           <NavLink to="/terms" onClick={close}>Умови</NavLink>
+          {/* На вузькому телефоні кнопки «Забронювати» в шапці немає, тож бронювання стоїть у меню */}
+          <NavLink to="/contacts" className="nav-book" onClick={close}>Бронювання</NavLink>
         </nav>
 
         <div className="header-actions">
