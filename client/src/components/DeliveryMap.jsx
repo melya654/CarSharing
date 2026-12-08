@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { money } from '../utils/validation';
+import { loadAnime, reducedMotion, useCountUp } from '../utils/motion';
 
 // Справжня мапа (OpenStreetMap + Leaflet).
 // Населений пункт області: відстань і ціна з таблиці тарифів.
@@ -42,6 +43,7 @@ export default function DeliveryMap({ delivery }) {
   const [ready, setReady] = useState(false);
   const box = useRef(null);
   const leaflet = useRef(null);
+  const drawn = useRef(null);
 
   const place = sel.id ? places.find(p => p.id === sel.id) : null;
   const point = place ? { lat: place.lat, lon: place.lon } : sel;
@@ -137,11 +139,26 @@ export default function DeliveryMap({ delivery }) {
     layer.clearLayers();
     const bad = route?.status === 'error';
     const line = route?.line || [[office.lat, office.lon], [point.lat, point.lon]];
-    if (!bad) L.polyline(line, { color: PINE, weight: 4, opacity: .85, dashArray: route?.line ? null : '8 8' }).addTo(layer);
+    const poly = bad ? null : L.polyline(line, { color: PINE, weight: 4, opacity: .85, dashArray: route?.line ? null : '8 8' }).addTo(layer);
     L.circleMarker([point.lat, point.lon], {
       radius: 9, color: '#1b211d', weight: 2, fillColor: bad ? '#8a8f87' : COPPER, fillOpacity: 1, interactive: false,
     }).addTo(layer);
-    if (sel.fit && !bad) map.fitBounds(L.latLngBounds(line).pad(0.2), { maxZoom: 11 });
+    if (sel.fit && !bad) map.fitBounds(L.latLngBounds(line).pad(0.2), { maxZoom: 11, animate: false });
+    // Маршрут дорогою «проїжджає» від офісу до точки. Лише раз для кожного нового маршруту.
+    if (poly && route?.line && drawn.current !== route.line && !reducedMotion()) {
+      drawn.current = route.line;
+      const path = poly.getElement();
+      let anim;
+      loadAnime().then(({ animate, svg }) => {
+        if (!path.isConnected) return;
+        anim = animate(svg.createDrawable(path), {
+          draw: ['0 0', '0 1'], duration: Math.min(1600, 500 + route.km * 2), ease: 'inOutQuad',
+          // після анімації прибираємо штрихування, щоб лінія лишалась цілою при масштабуванні мапи
+          onComplete: () => { path.style.strokeDasharray = ''; path.style.strokeDashoffset = ''; path.removeAttribute('pathLength'); },
+        });
+      });
+      return () => anim?.pause();
+    }
   }, [ready, route, sel, point?.lat, point?.lon, office.lat, office.lon]);
 
   function showView(name) {
@@ -150,11 +167,14 @@ export default function DeliveryMap({ delivery }) {
     leaflet.current?.map.setView(v.center, v.zoom);
   }
 
-  if (!places.length) return null;
   const loading = route?.status === 'loading';
   const error = route?.status === 'error' ? route.error : null;
   const km = place ? place.km : route?.km ?? 0;
   const cost = place ? place.km * delivery.pricePerKm : pointCost(route, delivery);
+  // кілометри і ціна на мапі плавно доходять до нового значення
+  const kmShown = useCountUp(km);
+  const costShown = useCountUp(cost ?? 0);
+  if (!places.length) return null;
   const coords = point?.lat ? `${point.lat.toFixed(5)}, ${point.lon.toFixed(5)}` : '';
   const name = place ? place.name
     : route?.status === 'ok' && km === 0 ? 'Івано-Франківськ'
@@ -183,7 +203,7 @@ export default function DeliveryMap({ delivery }) {
       )}
       <div className="dmap-canvas">
         <div ref={box} className="dmap-leaflet" role="region" aria-label="Мапа подачі: клацніть, щоб поставити точку" />
-        <span className="route-chip">{loading ? 'рахуємо…' : error ? 'недоступно' : km ? `${km} км · ${money(cost)}` : 'безкоштовно'}</span>
+        <span className="route-chip">{loading ? 'рахуємо…' : error ? 'недоступно' : km ? `${kmShown} км · ${money(costShown)}` : 'безкоштовно'}</span>
       </div>
 
       <div className="dmap-result" aria-live="polite">

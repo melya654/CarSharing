@@ -1,4 +1,10 @@
 import { money } from '../utils/validation';
+import { useCountUp } from '../utils/motion';
+
+// Сума «доїжджає» до нового значення, коли змінюються дати чи опції
+function Total({ value }) {
+  return <>{money(useCountUp(value, 500))}</>;
+}
 
 const plural = (n, one, few, many) => {
   const m10 = n % 10, m100 = n % 100;
@@ -45,7 +51,7 @@ export default function PriceSummary({ price, car }) {
         {price.extras.map(e => (
           <div key={e.id}><dt>{e.name}</dt><dd>{e.cost ? money(e.cost) : 'безкоштовно'}</dd></div>
         ))}
-        <div className="total"><dt>Разом до сплати</dt><dd>{money(price.total)}</dd></div>
+        <div className="total"><dt>Разом до сплати</dt><dd><Total value={price.total} /></dd></div>
         <div className="deposit"><dt>Застава (повертається після оренди)</dt><dd>{money(price.deposit)}</dd></div>
       </dl>
       {price.hint && <p className="meta">{price.hint}</p>}
