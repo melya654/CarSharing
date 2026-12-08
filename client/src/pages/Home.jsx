@@ -67,7 +67,8 @@ export default function Home({ compare }) {
         if (num) {
           const total = Number(num.textContent);
           const obj = { n: 0 };
-          animate(obj, { n: total, duration: 900, delay: 250, ease: 'outCubic', onUpdate: () => { num.textContent = Math.round(obj.n); } });
+          num.textContent = '0';
+          animate(obj, { n: total, duration: 1100, ease: 'outCubic', onUpdate: () => { num.textContent = Math.round(obj.n); } });
         }
       }).catch(show);
     }, { threshold: 0.15 });
