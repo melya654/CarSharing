@@ -83,12 +83,12 @@ h3 { font-size: 1.15rem; font-weight: 600; }
 @media (min-width: 480px) { .main-nav a.nav-book { display: none; } }
 @media (max-width: 479px) {
   /* «Забронювати» лишається в шапці, але компактна, щоб влізла поруч із бургером і темою */
-  .header-actions .btn-primary { min-height: 2.5rem; padding: 0 .7rem; font-size: .85rem; white-space: nowrap; }
+  .header-actions .btn-primary { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .7rem; font-size: .85rem; white-space: nowrap; }
   /* Логотип, бургер, тема і бронювання в один рядок */
   .site-header { column-gap: .375rem; }
   .site-header .header-actions { gap: .375rem; }
   .site-header .logo { font-size: 1rem; letter-spacing: .1em; gap: .4rem; }
-  .burger { padding: 8px; }
+  .burger { width: 2.5rem; height: 2.5rem; padding: 0; align-items: center; justify-content: center; }
   .site-header .header-top { flex: 1 1 0; min-width: 0; }
   .site-header .header-actions { margin-left: 0; }
   /* На телефоні тема лише значком: квадратна кнопка, як бургер поруч */
