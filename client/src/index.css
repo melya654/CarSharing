@@ -286,9 +286,13 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 
   .about-grid { grid-template-columns: 2fr 1fr; }
   .features { grid-template-columns: repeat(4, 1fr); }
-  .contacts-wrap { grid-template-columns: 1fr 1.5fr; }
 
   .site-footer { flex-direction: row; justify-content: space-between; padding: var(--space-6) var(--space-8); }
+}
+
+/* Форма бронювання не вміщається у дві колонки на 768 px, тому дві колонки лише з 900 px */
+@media (min-width: 900px) {
+  .contacts-wrap { grid-template-columns: 1fr 1.5fr; }
 }
 
 @media (min-width: 1200px) {
