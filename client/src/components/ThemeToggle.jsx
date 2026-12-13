@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Glyph from './Glyph';
 
 // Тему до першого кадру ставить скрипт у index.html (без спалаху),
 // а кнопка підхоплює її після монтування, щоб збігтися з пререндереним HTML.
@@ -25,7 +26,7 @@ export default function ThemeToggle() {
       title="Перемкнути тему"
       onClick={() => setTheme(next)}
     >
-      <span className="theme-icon" aria-hidden="true">◐</span>
+      <span className="theme-icon"><Glyph name="theme" size={18} /></span>
       <span className="theme-label">{next === 'light' ? 'Світла' : 'Темна'}<span className="hide-tablet"> тема</span></span>
     </button>
   );

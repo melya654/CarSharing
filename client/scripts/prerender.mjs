@@ -26,7 +26,7 @@ function resolve(url) {
   return null;
 }
 
-const routes = ['/', '/cars', '/compare', '/contacts', '/terms', '/booking-status', ...cars.map(c => `/cars/${c.id}`)];
+const routes = ['/', '/cars', '/compare', '/contacts', '/terms', '/booking-status', '/admin', ...cars.map(c => `/cars/${c.id}`)];
 
 // Шрифти заголовків і тексту (кирилиця) вантажимо одразу, щоб текст не «стрибав» після заміни шрифту
 const fonts = fs.readdirSync(path.join(dist, 'assets'))
