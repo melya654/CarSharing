@@ -1,3 +1,4 @@
+import Glyph from '../components/Glyph';
 import { Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import useTitle from '../utils/useTitle';
@@ -46,7 +47,7 @@ export default function Compare({ compare }) {
                       <img src={'/' + c.image} alt="" width="160" height="90" />
                       <Link to={`/cars/${c.id}`}>{c.title}</Link>
                       <button type="button" className="btn btn-ghost btn-sm" onClick={() => compare.toggle(c.id)}
-                        aria-label={`Прибрати ${c.title} з порівняння`}>✕</button>
+                        aria-label={`Прибрати ${c.title} з порівняння`}><Glyph name="close" size={16} /></button>
                     </th>
                   ))}
                 </tr>

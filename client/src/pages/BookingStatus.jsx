@@ -4,7 +4,6 @@ import useTitle from '../utils/useTitle';
 import { DEMO, getBookingStatus, getMyBookings, sendReview } from '../api';
 import { formatDateTime, money } from '../utils/validation';
 import { useMounted } from '../utils/ssr';
-import { Loader } from '../components/Loader';
 
 const STEPS = ['new', 'confirmed', 'active', 'completed'];
 const STEP_TEXT = { new: 'Нова', confirmed: 'Підтверджена', active: 'Авто видано', completed: 'Завершена' };
@@ -12,21 +11,25 @@ const STEP_TEXT = { new: 'Нова', confirmed: 'Підтверджена', acti
 export default function BookingStatus() {
   useTitle('Статус заявки', 'Перевірте статус бронювання авто AUTOM за номером заявки і телефоном.');
   const [params] = useSearchParams();
-  const mine = getMyBookings();
-  const preset = mine.find(b => b.id === params.get('id'));
-  const [id, setId] = useState(params.get('id') || '');
-  const [phone, setPhone] = useState(preset?.phone || '+380');
+  // Номер з адреси і «мої заявки» з localStorage відомі тільки в браузері.
+  // Форму пререндеримо одразу з порожніми полями (швидкий LCP), а дані підставляємо після монтування.
+  const mounted = useMounted();
+  const mine = mounted ? getMyBookings() : [];
+  const [id, setId] = useState('');
+  const [phone, setPhone] = useState('+380');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   // Прийшли з форми бронювання: номер і телефон уже відомі, перевіряємо одразу
   useEffect(() => {
+    const fromUrl = params.get('id');
+    if (!fromUrl) return;
+    const preset = getMyBookings().find(b => b.id === fromUrl);
     if (preset) check(null, preset);
+    else setId(fromUrl);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const mounted = useMounted();
 
   async function check(e, entry) {
     e?.preventDefault();
@@ -44,11 +47,6 @@ export default function BookingStatus() {
     } finally {
       setLoading(false);
     }
-  }
-
-  // номер з адреси і «мої заявки» з localStorage відомі тільки в браузері
-  if (!mounted) {
-    return <section className="section"><h1 className="page-title">Статус заявки</h1><Loader /></section>;
   }
 
   return (

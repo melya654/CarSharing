@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Glyph from './Glyph';
 
 // Модальне вікно: закривається по Esc, кліку поза вікном і кнопкою ✕
 export default function Modal({ open, title, onClose, children }) {
@@ -23,7 +24,7 @@ export default function Modal({ open, title, onClose, children }) {
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div className="modal-head">
           <h2 id="modal-title">{title}</h2>
-          <button ref={closeBtn} type="button" className="btn btn-ghost" aria-label="Закрити" onClick={onClose}>✕</button>
+          <button ref={closeBtn} type="button" className="btn btn-ghost" aria-label="Закрити" onClick={onClose}><Glyph name="close" size={18} /></button>
         </div>
         {children}
       </div>

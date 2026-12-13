@@ -1,3 +1,4 @@
+import Glyph from '../components/Glyph';
 import { useCallback, useEffect, useState } from 'react';
 import useTitle from '../utils/useTitle';
 import { DEMO, CARS_URL, adminApi, adminToken } from '../api';
@@ -17,11 +18,14 @@ const TABS = [['bookings', 'Заявки'], ['cars', 'Автопарк'], ['revi
 export default function Admin() {
   useTitle('Адмінка');
   const [authed, setAuthed] = useState(false);
-  const [checking, setChecking] = useState(!DEMO && !!adminToken.get());
+  // Токен у sessionStorage є тільки в браузері, тому перевірку вмикаємо після монтування:
+  // так пререндерена форма входу збігається з першим рендером у браузері.
+  const [checking, setChecking] = useState(false);
   const [tab, setTab] = useState('bookings');
 
   useEffect(() => {
     if (DEMO || !adminToken.get()) return;
+    setChecking(true);
     adminApi.check().then(r => setAuthed(r.ok)).catch(() => {}).finally(() => setChecking(false));
   }, []);
 
@@ -151,7 +155,7 @@ function Bookings() {
                     <div className="status-actions">
                       {NEXT[b.status].map(s => (
                         <button key={s} type="button" className="btn btn-ghost btn-sm" onClick={() => change(b, s)}>
-                          → {STATUS[s]}
+                          <Glyph name="arrow" size={14} /> {STATUS[s]}
                         </button>
                       ))}
                     </div>

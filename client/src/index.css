@@ -27,7 +27,8 @@
   --radius: 14px;
   --radius-lg: 26px;
   --space: 1rem;
-  --font: "Commissioner Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  /* без "Segoe UI": його пошук у Windows блокує першу розкладку сторінки */
+  --font: "Commissioner Variable", Arial, sans-serif;
   --font-display: "Unbounded Variable", "Commissioner Variable", Arial, sans-serif;
 
   --font-size-h1: 3.25rem;
