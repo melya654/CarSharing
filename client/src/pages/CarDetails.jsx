@@ -100,7 +100,7 @@ export default function CarDetails({ compare }) {
           <ul className="reviews-list">
             {carReviews.map(r => (
               <li key={r.id}>
-                <p><strong>{r.name}</strong> · <span aria-label={`${r.rating} з 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span> · <span className="meta">{r.date}</span></p>
+                <p><strong>{r.name}</strong> · <span role="img" aria-label={`${r.rating} з 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span> · <span className="meta">{r.date}</span></p>
                 <p>{r.text}</p>
               </li>
             ))}
