@@ -228,7 +228,7 @@ export default function Home({ compare }) {
           <ul className="reviews-list reviews-grid">
             {reviews.slice(0, 3).map(r => (
               <li key={r.id}>
-                <p><strong>{r.name}</strong> · <span aria-label={`${r.rating} з 5`}>{'★'.repeat(r.rating)}</span></p>
+                <p><strong>{r.name}</strong> · <span role="img" aria-label={`${r.rating} з 5`}>{'★'.repeat(r.rating)}</span></p>
                 <p>{r.text}</p>
                 {carTitle(r.carId) && <p className="meta"><Link to={`/cars/${r.carId}`}>{carTitle(r.carId)}</Link></p>}
               </li>
